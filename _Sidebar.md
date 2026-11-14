@@ -1,0 +1,11 @@
+**[Home](Home)**
+
+- [Installation](Installation)
+- [Settings and mkw.ini](Settings-and-mkw.ini)
+- [Controls](Controls)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+- [Reporting a bug](Reporting-a-bug)
+
+[Latest release](https://github.com/adriadam10/mkw-recomp/releases/latest) ·
+[Q&A](https://github.com/adriadam10/mkw-recomp/discussions/categories/q-a)
