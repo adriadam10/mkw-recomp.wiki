@@ -71,7 +71,7 @@ motion vectors is planned for later.
 
 **Aspect ratio**: 21:9, 32:9, 48:9 or *Window* (any shape wider than 16:9), then restart. Races show more at the
 sides; menus and HUD keep 16:9. A wider picture draws more pixels: lower the internal resolution if it gets slow.
-See [Settings](Settings-and-mkw.ini#screen).
+See [Settings](Settings-and-mkw.ini#graphics-and-game).
 
 ### 5.1 surround?
 

@@ -27,13 +27,13 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `SHARPNESS` | 80 | 0–100 | FSR sharpening; 0 is off |
 | `PICTURE_FIT` | keep | keep, stretch | Black bars or stretch, for a 16:9 picture in another window shape |
 | `HDR` | auto | auto, off | Auto shows the game's HDR picture when the display is in HDR (Windows: Settings → Display → Use HDR) |
-| `RESOLUTION` | original | original, 540, 720, 900, 1080, 1440, 2160 | *restart*. Lines the game renders at. Original is the console's (up to 1440). 720 suits integrated graphics |
-| `ASPECT` | 16:9 | 16:9, window, 21:9, 32:9, 48:9 | *restart*. Wider shows more of the course at the sides; *window* takes the monitor's shape. Menus and HUD keep 16:9 |
 
-## Game and graphics
+## Graphics and game
 
 | Key | Default | Values | Notes |
 |---|---|---|---|
+| `RESOLUTION` | original | original, 540, 720, 900, 1080, 1440, 2160 | *restart*. **Internal resolution**: lines the game renders at. Original is the console's (up to 1440). 720 suits integrated graphics |
+| `ASPECT` | 16:9 | 16:9, window, 21:9, 32:9, 48:9 | *restart*. Wider shows more of the course at the sides; *window* takes the monitor's shape. Menus and HUD keep 16:9 |
 | `LANG` | auto | `en-US`, `en-GB`, `ja`, `fr`, `fr-CA`, `de`, `it`, `es`, `es-419`, `nl`, `pt`, `pt-BR`, `ru`, `ko`, `zh-CN`, `zh-TW`, `pl`, `th`, `ca`, `gl`, `eu` | *restart*. Game texts and voices. `pl` and `th` need a 1.8.0 dump; `ca`, `gl`, `eu` are the project's translations. On auto it follows the menu language when the game has it |
 | `OPERATION_MODE` | docked | docked, handheld | *restart* |
 | `LAN` | 0 | 0, 1 | *restart*. Wireless Play becomes LAN Play (see [FAQ](FAQ#can-i-play-with-other-pcs)) |
@@ -70,7 +70,7 @@ Optional, off by default.
 |---|---|---|
 | `TURBO` / `TURBO_SPEED` | off / 4 | Whole game faster (off, hold, toggle, on); **F2** |
 | `SKIP_MOVIES` | 0 | Skips cup and course openings |
-| `UNLOCK_ALL` | 0 | *restart*. All drivers, outfits, vehicles, stickers, the Special Cup and Mirror. It is written into your save: turning it off does not lock them again. Back up `profile/` first if you care |
+| `UNLOCK_ALL` | 0 | *restart*. All drivers, outfits, vehicles, stickers, the Special Cup and Mirror. It acts on an existing save, so in a new game folder from the second start. It is written into your save: turning it off does not lock them again. Back up `profile/` first if you care |
 | `SEED` | | *restart*. Same randomness every time |
 | `QUICK_RACE` | off | *restart*. Straight to time trial (`tt`) or free roam (`free`) |
 | `FREEZE_KEYS` | 0 | **F3** freezes, **F4** steps one frame |
