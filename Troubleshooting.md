@@ -136,8 +136,10 @@ Fixed in v0.1.11 (photo mode at 1440 lines in v0.1.12). [#255](https://github.co
 
 ### Stretched or exploding geometry after the first race
 
-Under investigation. Try `UBO_SNAPSHOT = 0`, or `MEMORY = import` (one player's fix on an RX 6800M), and report
-which one changes it in [#124](https://github.com/adriadam10/mkw-recomp/issues/124).
+Under investigation, no fix yet. It shows on dedicated GPUs that keep a copy of the game's memory in VRAM (the
+`mirror` memory mode). Try `MEMORY = import` in `mkw.ini` (**F1 → Advanced → GPU memory mode**; it made the
+artifacts go away in [#279](https://github.com/adriadam10/mkw-recomp/issues/279)) and say in
+[#124](https://github.com/adriadam10/mkw-recomp/issues/124) whether it changes anything, with that run's log.
 
 ### Black ground or terrain
 
