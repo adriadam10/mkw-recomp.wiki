@@ -22,6 +22,12 @@ Your `exefs` and `romfs` are from different versions (typically 1.0.0's `exefs/m
 both from the same dump. From v0.1.12 the setup refuses the mix and says which version each part is.
 [#315](https://github.com/adriadam10/mkw-recomp/issues/315)
 
+### Shaders step: "translate.py failed" with "KeyError: 'BITS_" or "classes carry no Opcode constant"
+
+A garbled capture of NVIDIA's disassembler left a broken shader spec in the game folder's `sm86` folder, and every
+later setup reused it. Delete that `sm86` folder and press **Set up** again. From v0.1.12 the setup only keeps a spec it
+accepted and builds a broken one again. [#325](https://github.com/adriadam10/mkw-recomp/issues/325)
+
 ### Download fails with "sha256" (cuda_nvcc …archive.zip)
 
 NVIDIA's shader tools arrived damaged, with a different checksum on each try: an antivirus scanning the download, a
