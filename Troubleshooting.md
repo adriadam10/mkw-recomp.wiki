@@ -119,6 +119,14 @@ The GPU ran out of memory (integrated GPUs, cards with 2–4 GB). Set **Texture 
 (`TEX_QUALITY`) and a lower **Internal resolution**. Remove any `GPU_MEM_LIMIT`, `SPARSE_MIB` or `VRAM_MARGIN` you set
 by hand. [#67](https://github.com/adriadam10/mkw-recomp/issues/67)
 
+### "vkCreateInstance failed (-9)": no Vulkan driver
+
+The start screen or `logs/mkw.log` shows `gfx: SDL cannot load Vulkan (Installed Vulkan doesn't implement the
+VK_KHR_surface extension)` and `vk: vkCreateInstance failed (-9)`, and the game ends with `no usable Vulkan device`.
+The PC has no video driver that can draw Vulkan to a window. Most often the maker's driver is not installed (Windows'
+basic display driver, or the one Windows Update brings, has no Vulkan): install the current one from NVIDIA, AMD or
+Intel, restart, and start the game again. [#426](https://github.com/adriadam10/mkw-recomp/issues/426)
+
 ## Other crashes
 
 ### Crash when the window loses focus during boot ("reading address 0xd8", f_7002637e5c)
