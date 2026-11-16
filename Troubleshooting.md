@@ -119,6 +119,10 @@ The GPU ran out of memory (integrated GPUs, cards with 2–4 GB). Set **Texture 
 (`TEX_QUALITY`) and a lower **Internal resolution**. Remove any `GPU_MEM_LIMIT`, `SPARSE_MIB` or `VRAM_MARGIN` you set
 by hand. [#67](https://github.com/adriadam10/mkw-recomp/issues/67)
 
+"physical pool chunk … device-local allocation failed" in a race (4 GB cards: a dark band on the road, flashing
+colours) left part of the game's GPU memory empty; from 0.1.13 those blocks go to system memory instead, slower but
+drawn right. [#443](https://github.com/adriadam10/mkw-recomp/issues/443)
+
 ### "vkCreateInstance failed (-9)": no Vulkan driver
 
 The start screen or `logs/mkw.log` shows `gfx: SDL cannot load Vulkan (Installed Vulkan doesn't implement the
