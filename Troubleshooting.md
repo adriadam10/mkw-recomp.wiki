@@ -163,6 +163,10 @@ artifacts go away in [#279](https://github.com/adriadam10/mkw-recomp/issues/279)
 
 Remove `SPARSE_MIB`, `GPU_MEM_LIMIT` or `VRAM_MARGIN` if you set them: too low leaves terrain without memory.
 
+Intel Arc on Windows (A770, B390, B570, B580, 140V, integrated Arc) up to 0.1.12: ground, roads and trees black or
+missing in every race, with "Vulkan block 64x64" and "tile slots over MKW_SPARSE_MIB" in the log. Fixed in 0.1.13.
+[#14](https://github.com/adriadam10/mkw-recomp/issues/14)
+
 ### Internal resolution or other settings ignored on 1.8.0
 
 Fixed in v0.1.10 (docked) and v0.1.11 (handheld). [#195](https://github.com/adriadam10/mkw-recomp/issues/195)
