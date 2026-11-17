@@ -10,10 +10,32 @@ Thai are also available as game languages. See [Installation](Installation#what-
 
 No. Nothing of the game ships with the project, issues asking for it are closed, and please do not post game files.
 
+### Where is my save?
+
+In `profile/` in the game folder (other players' in `profile/players/<n>/`); see
+[where the game folder is](Installation#where-things-live).
+
 ### Can I use my save from an emulator?
 
 Copy it into `profile/` in the game folder (back up what is there first), with the same game version that made it:
 1.0.0 and 1.8.0 saves have different layouts. Not something we test.
+
+### Can I skip the start screen?
+
+Start the game with `--play` (the same as `MKW_NO_LAUNCHER=1`) and it goes straight in:
+
+- Windows: a shortcut whose target is `"C:\path\to\mkw-recomp\mkw.exe" --play`, or that line as the program and its
+  argument in Steam, Playnite or LaunchBox.
+- Linux: `./mkw-recomp-x86_64.AppImage --play` (in Steam, add the AppImage as a non-Steam game with `--play` in its
+  launch options).
+
+After an update, open it once without `--play`: the start screen is what sets the game up again for the new version.
+
+### How do I update?
+
+When a new release is out, the start screen offers **Update to vX**: it downloads it, replaces the program and sets up
+again only what changed, with no full recompile. A zip downloaded by hand works too: open it, choose your old game
+folder on **Game files** and press **Set up**; it reuses what is already there.
 
 ### How do I unlock Mirror mode?
 
@@ -38,7 +60,8 @@ error both PCs show when a PC with an integrated GPU runs out of memory: [LAN pl
 
 ### Online play?
 
-Not planned for now: the priority is a complete, stable game on every GPU.
+Not planned: the priority is a complete, stable game on every GPU, and public lobbies or friends would need
+Nintendo's servers, which this project does not use. Other PCs on a local network: [LAN play](LAN-play).
 
 ## Platforms and hardware
 
@@ -93,9 +116,10 @@ people: if something breaks only with a mod, report it to its author.
 
 ### Is there a Discord?
 
-No: the time goes to issues and discussions, which are answered daily. The whole repository (code, issues,
-discussions, releases) is copied every night to the
-[Internet Archive](https://archive.org/search?query=subject%3A%22mkw-recomp%22).
+Yes: **https://discord.gg/8uYBkjQkEg**. Its #rules channel asks you to link your GitHub account before the rest opens;
+the announcement in [discussion #539](https://github.com/adriadam10/mkw-recomp/discussions/539) explains how. Bugs
+still go to issues with their log. The whole repository (code, issues, discussions, releases) is also copied every
+night to the [Internet Archive](https://archive.org/search?query=subject%3A%22mkw-recomp%22).
 
 ### Is this an emulator?
 
