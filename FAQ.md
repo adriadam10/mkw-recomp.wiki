@@ -60,8 +60,10 @@ error both PCs show when a PC with an integrated GPU runs out of memory: [LAN pl
 
 ### Online play?
 
-Not planned: the priority is a complete, stable game on every GPU, and public lobbies or friends would need
-Nintendo's servers, which this project does not use. Other PCs on a local network: [LAN play](LAN-play).
+Not in this repository: code that talks to or stands in for Nintendo's online services, and servers or rooms for
+playing over the internet, belong in a separate project (the rule is in
+[CONTRIBUTING](https://github.com/adriadam10/mkw-recomp/blob/main/CONTRIBUTING.md)). What stays here is split screen
+and [LAN play](LAN-play) with other PCs on a local network.
 
 ## Platforms and hardware
 
