@@ -57,7 +57,21 @@ The test machine: AMD BC-250 (Linux, Mesa RADV), 14 GB of RAM shared with the GP
 They do not find each other: both report the same address and use the same port. Use two PCs (developers on Linux
 can use `tools/run/lan2.sh`, which puts each copy in its own network namespace).
 
+## Between two places: ZeroTier
+
+Tested on v0.1.12 by three players (two Windows, one Linux) over a whole Grand Prix and several Knockout Tours
+([discussion #148](https://github.com/adriadam10/mkw-recomp/discussions/148)):
+
+1. Create a ZeroTier network, join it on every PC and tick **Auth** for each member in its web console; keep
+   multicast/broadcast on. ZeroTier gives real /24 addresses, which LAN Play needs.
+2. In each PC's `mkw.ini`, `LAN = 1` and `LAN_IP = <that PC's ZeroTier address>`: without it the game takes the
+   home network's adapter and nobody sees the group.
+3. Open UDP **35000** and **49152** inbound (Linux with ufw: `sudo ufw allow 35000/udp && sudo ufw allow 49152/udp`).
+4. Same game version on every PC; one makes the group in LAN Play, the others join it. No addresses are typed in game.
+
+Tailscale gives /32 addresses and carries no broadcast, so up to v0.1.13 the game refuses it (error 2318-0007). The
+next release adds `LAN_PEERS` (the other PCs' addresses or names, #345), which makes it work over Tailscale.
+
 ## Not tested yet
 
-More than two PCs, sessions longer than two races, a virtual LAN between two places (ZeroTier and the like), and two
-PCs on different versions of mkw-recomp.
+Sessions longer than a Grand Prix and PCs on different versions of mkw-recomp.
