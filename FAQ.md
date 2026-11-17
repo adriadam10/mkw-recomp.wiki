@@ -46,7 +46,8 @@ Not planned for now: the priority is a complete, stable game on every GPU.
 
 It is detected and gets its own defaults (fullscreen, 1280x800, VSync, 720 lines). Add the AppImage as a non-Steam
 game; once set up, `--play` in its launch options skips the start screen. AMD's Linux driver notes are in
-[Troubleshooting](Troubleshooting#amd-on-linux-radv-device-lost-at-the-title).
+[Troubleshooting](Troubleshooting#amd-on-linux-radv-device-lost-at-the-title). BIOS video memory, game folder on the
+card, the settings that help and what to expect: [Steam Deck](Steam-Deck).
 
 ### macOS?
 

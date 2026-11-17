@@ -4,6 +4,7 @@
 - [Settings and mkw.ini](Settings-and-mkw.ini)
 - [Controls](Controls)
 - [LAN play](LAN-play)
+- [Steam Deck](Steam-Deck)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 - [Reporting a bug](Reporting-a-bug)

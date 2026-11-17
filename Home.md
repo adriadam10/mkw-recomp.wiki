@@ -8,6 +8,7 @@ Linux. Nothing of the game ships with it: the setup builds the game on your PC f
 | [Installation](Installation) | Requirements, what dump you need, first setup, updating, where files live |
 | [Settings and mkw.ini](Settings-and-mkw.ini) | Every option of the menu and of `mkw.ini`, resolution, ultrawide, HDR, frame rate |
 | [Controls](Controls) | Keyboard, controllers, Switch 2 controllers, hotkeys, remapping, local multiplayer |
+| [Steam Deck](Steam-Deck) | BIOS video memory, game folder on the card, the settings that help, what to expect |
 | [LAN play](LAN-play) | Racing between two PCs on one network: what they need, and the memory cap an integrated GPU wants |
 | [Troubleshooting](Troubleshooting) | Known errors by the line they leave in `logs/mkw.log`, and what to do |
 | [FAQ](FAQ) | Game versions, LAN play, online, mods, Steam Deck, performance, legal |
