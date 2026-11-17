@@ -30,10 +30,11 @@ Yes, split screen for 2–4 players, with **one controller per player** (the key
 
 ### Can I play with other PCs?
 
-On the same local network, yes: turn on **F1 → Game → LAN play** (`LAN = 1`) and restart. *Wireless Play* then
+On the same local network, yes: turn on **Settings → General → LAN play** (`LAN = 1`) and restart. *Wireless Play* then
 becomes LAN Play. Open UDP ports **49152** and **35000** in the firewall; the host starts the race with **+** (Tab).
 It only reaches local addresses, never the internet. If it picks the wrong network card, set `LAN_IP = <your IPv4>`.
-A VPN such as Tailscale does not work: LAN Play needs a network with a broadcast address.
+A VPN such as Tailscale does not work: LAN Play needs a network with a broadcast address. The whole recipe, and the
+error both PCs show when a PC with an integrated GPU runs out of memory: [LAN play](LAN-play).
 
 ### Online play?
 
