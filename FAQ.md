@@ -60,7 +60,7 @@ Yes, today. A build without AVX2 is planned, with no date.
 ### What performance can I expect?
 
 Player reports with their frame times are collected in
-[docs/performance.md](https://github.com/adriadam10/mkw-recomp/blob/main/docs/performance.md). Integrated graphics
+[docs/project/performance.md](https://github.com/adriadam10/mkw-recomp/blob/main/docs/project/performance.md). Integrated graphics
 are best at 720 lines (**Internal resolution**). See also
 [Troubleshooting → Picture and performance](Troubleshooting#picture-and-performance).
 

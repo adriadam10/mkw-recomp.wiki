@@ -185,7 +185,9 @@ Lower **Internal resolution**, or set **FPS** to 30 (with **Frame generation** 2
 ### Slow on GPUs with 4 GB or less
 
 **Texture quality: Half** (`TEX_QUALITY = half`) and 720 lines. Part of the game's memory is read over PCIe on these
-cards; a real fix is planned.
+cards; a real fix is planned. **Frame generation** costs GPU time too: on an RTX 3050 Ti Laptop (4 GB, 1080p) the
+race went from ~33 fps in slow motion to ~58 fps at full speed with it off
+([#398](https://github.com/adriadam10/mkw-recomp/pull/398)).
 
 ### The 4K picture looks soft or oversharpened
 
