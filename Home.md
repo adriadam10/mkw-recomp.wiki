@@ -10,6 +10,8 @@ Linux. Nothing of the game ships with it: the setup builds the game on your PC f
 | [Controls](Controls) | Keyboard, controllers, Switch 2 controllers, hotkeys, remapping, local multiplayer |
 | [Steam Deck](Steam-Deck) | BIOS video memory, game folder on the card, the settings that help, what to expect |
 | [LAN play](LAN-play) | Racing between two PCs on one network: what they need, and the memory cap an integrated GPU wants |
+| [Mods](Mods) | Installing mods from GameBanana or an archive, what a mod can change, order, plugins |
+| [Writing a plugin](Writing-a-plugin) | For modders: a native library a mod carries, its API, building and packaging |
 | [Troubleshooting](Troubleshooting) | Known errors by the line they leave in `logs/mkw.log`, and what to do |
 | [FAQ](FAQ) | Game versions, LAN play, online, mods, Steam Deck, performance, legal |
 | [Reporting a bug](Reporting-a-bug) | What to attach so the report can be acted on |

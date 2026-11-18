@@ -112,7 +112,8 @@ No. The setup's warm-up compiles the known pipelines, and each new one is saved 
 
 The start screen's **Mods** page browses and installs mods from GameBanana, or imports a zip, rar, 7z or folder.
 Mods that change the game's code rebuild the game when turned on or off (a few minutes). Mods are made by other
-people: if something breaks only with a mod, report it to its author.
+people: if something breaks only with a mod, report it to its author. More in [Mods](Mods); modders who need more
+than file replacements and patches: [Writing a plugin](Writing-a-plugin).
 
 ## The project
 

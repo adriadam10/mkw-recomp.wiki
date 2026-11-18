@@ -5,6 +5,8 @@
 - [Controls](Controls)
 - [LAN play](LAN-play)
 - [Steam Deck](Steam-Deck)
+- [Mods](Mods)
+- [Writing a plugin](Writing-a-plugin)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 - [Reporting a bug](Reporting-a-bug)
