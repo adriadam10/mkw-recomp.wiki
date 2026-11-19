@@ -21,8 +21,11 @@ mounts it.
 
 **Setup time.** The first setup took 51 minutes and an update 16. Plug the Deck in.
 
-**Gaming Mode.** Add the AppImage as a non-Steam game, with `--play` in its launch options to skip the start screen
-(see [Installation](Installation)).
+**Gaming Mode.** From 0.1.14 the start screen finds your copies by itself (Downloads, Desktop, Emulation, the SD card
+and other drives), checks the free space before copying, and **Add to Steam** creates the shortcut with its library
+art. Started from Steam, the game skips the start screen and opens fullscreen with the controller working, unless the
+start screen has something to say (files not set up, an update to finish); hold **View** at start to open it anyway.
+**Settings → General → Start screen** changes it, and `--play` in the launch options is no longer needed.
 
 ## Settings
 
@@ -67,3 +70,6 @@ reseating the fan's cable did not help, it needs a new fan.
   fixed in 0.1.11 (#281).
 - **Out of video memory** (`physical pool chunk ... device-local allocation failed`): 0.1.11 (#295) and 0.1.12 (#326)
   free memory first; 0-2 per run left on the Deck.
+- **Gaming Mode closed the game with nothing said when the game files were gone** (#486): 0.1.14 opens the start
+  screen and says where they were and how to get them back.
+- **Hitches of 0.3-1.1 s mid-race** from saving the pipeline cache (#533): 0.1.14 saves it in menus and loads only.

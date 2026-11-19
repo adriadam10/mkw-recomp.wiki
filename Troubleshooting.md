@@ -57,6 +57,9 @@ If you see one of these, you are on an old release: update.
 | `nogame` after moving the folder | v0.1.10 | [#188](https://github.com/adriadam10/mkw-recomp/issues/188) |
 | `commit physical memory … failed` at the intro on 16 GB PCs | v0.1.10 | [#198](https://github.com/adriadam10/mkw-recomp/issues/198) |
 | warm-up exits with `0xC0000409` on Windows | v0.1.12 | [#310](https://github.com/adriadam10/mkw-recomp/issues/310) |
+| re-setup after an update stops with `moved` (a `copy`-mode source deleted) | v0.1.14 | [#501](https://github.com/adriadam10/mkw-recomp/issues/501) |
+| *compile* fails on Windows when the folder's path has accents ("Área de Trabalho") | v0.1.14 | [#527](https://github.com/adriadam10/mkw-recomp/issues/527) |
+| bar frozen in *Generate*, `setup.log` with only stack dumps | v0.1.14 | [#506](https://github.com/adriadam10/mkw-recomp/issues/506) |
 
 ### "I updated and nothing changed" / black game / very slow after updating
 
@@ -102,6 +105,11 @@ workaround of [#36](https://github.com/adriadam10/mkw-recomp/issues/36), remove 
 Log: `driver radv`, `task/mesh draws as mesh shaders`, `upload submit failed (-4)`. From v0.1.10 RADV draws the mesh
 shaders as compute passes by default; on older releases set `MESH_COMPUTE = 1`. Later hangs (ROG Ally X) are still
 followed in [#50](https://github.com/adriadam10/mkw-recomp/issues/50).
+
+### AMD Vega 7 and older GFX9 on Linux (RADV): the game closes around frame 150
+
+The process dies inside `vkCreateImage` (an assert in Mesa's address library). Fixed in v0.1.14.
+[#385](https://github.com/adriadam10/mkw-recomp/pull/385)
 
 ### AMD Vega 7 integrated (Ryzen 5000/7000): device lost while the first textures upload
 
@@ -167,15 +175,24 @@ Intel Arc on Windows (A770, B390, B570, B580, 140V, integrated Arc) up to 0.1.12
 missing in every race, with "Vulkan block 64x64" and "tile slots over MKW_SPARSE_MIB" in the log. Fixed in 0.1.13.
 [#14](https://github.com/adriadam10/mkw-recomp/issues/14)
 
+Intel Iris Xe on Windows with 0.1.13: black textures (the ASTC ones). Fixed in v0.1.14.
+[#540](https://github.com/adriadam10/mkw-recomp/issues/540)
+
+### Trees and bushes popping in and out
+
+Up to v0.1.13 the scenery lists lost entries at random from frame to frame, on every GPU. Fixed in v0.1.14.
+[#524](https://github.com/adriadam10/mkw-recomp/issues/524)
+
 ### Internal resolution or other settings ignored on 1.8.0
 
 Fixed in v0.1.10 (docked) and v0.1.11 (handheld). [#195](https://github.com/adriadam10/mkw-recomp/issues/195)
 
 ### Short hitches the first time something is drawn
 
-The first time an effect or course is drawn, its pipeline is compiled. Each new one is saved in `pipeline-keys.bin`
-and built in the background at the next start, so a hitch should happen once. If it repeats after a restart, report
-it with that second run's log.
+From v0.1.14 the setup builds the shader libraries of every shader in your copy, so a new place should not skip
+draws or stutter the first time. A pipeline still compiled in play is saved in `pipeline-keys.bin` and built in the
+background at the next start, so a hitch should happen once. If it repeats after a restart, report it with that
+second run's log.
 
 ### The game runs slow, not just at a low frame rate
 

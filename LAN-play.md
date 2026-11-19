@@ -69,8 +69,9 @@ Tested on v0.1.12 by three players (two Windows, one Linux) over a whole Grand P
 3. Open UDP **35000** and **49152** inbound (Linux with ufw: `sudo ufw allow 35000/udp && sudo ufw allow 49152/udp`).
 4. Same game version on every PC; one makes the group in LAN Play, the others join it. No addresses are typed in game.
 
-Tailscale gives /32 addresses and carries no broadcast, so up to v0.1.13 the game refuses it (error 2318-0007). The
-next release adds `LAN_PEERS` (the other PCs' addresses or names, #345), which makes it work over Tailscale.
+Tailscale gives /32 addresses and carries no broadcast, so up to v0.1.13 the game refuses it (error 2318-0007). From
+v0.1.14, `LAN_PEERS` in `mkw.ini` (the other PCs' addresses or names, #345 by @Gael50) makes it work over Tailscale:
+tested with 3 races over Tailscale on two PCs.
 
 ## Not tested yet
 

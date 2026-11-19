@@ -27,6 +27,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `SHARPNESS` | 80 | 0–100 | FSR sharpening; 0 is off |
 | `PICTURE_FIT` | keep | keep, stretch | Black bars or stretch, for a 16:9 picture in another window shape |
 | `HDR` | auto | auto, off | Auto shows the game's HDR picture when the display is in HDR (Windows: Settings → Display → Use HDR) |
+| `HUD_POSITION` | 16:9 | 16:9, edges | *restart*. **HUD position**: on 1.8.0, edges moves the HUD and menu pieces to the screen's edges in a wide window |
 
 ## Graphics and game
 
@@ -34,10 +35,11 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 |---|---|---|---|
 | `RESOLUTION` | original | original, 540, 720, 900, 1080, 1440, 2160 | *restart*. **Internal resolution**: lines the game renders at. Original is the console's (up to 1440). 720 suits integrated graphics |
 | `ASPECT` | 16:9 | 16:9, window, 21:9, 32:9, 48:9 | *restart*. Wider shows more of the course at the sides; *window* takes the monitor's shape. Menus and HUD keep 16:9 |
-| `LANG` | auto | `en-US`, `en-GB`, `ja`, `fr`, `fr-CA`, `de`, `it`, `es`, `es-419`, `nl`, `pt`, `pt-BR`, `ru`, `ko`, `zh-CN`, `zh-TW`, `pl`, `th`, `ca`, `gl`, `eu` | *restart*. Game texts and voices. `pl` and `th` need a 1.8.0 dump; `ca`, `gl`, `eu` are the project's translations. On auto it follows the menu language when the game has it |
+| `LANG` | auto | `en-US`, `en-GB`, `ja`, `fr`, `fr-CA`, `de`, `it`, `es`, `es-419`, `nl`, `pt`, `pt-BR`, `ru`, `ko`, `zh-CN`, `zh-TW`, `pl`, `th`, `ca`, `gl`, `eu`, `tr` | *restart*. Game texts and voices. `pl` and `th` need a 1.8.0 dump; `ca`, `gl`, `eu` and `tr` are the project's translations. On auto it follows the menu language when the game has it |
 | `OPERATION_MODE` | docked | docked, handheld | *restart* |
 | `LAN` | 0 | 0, 1 | *restart*. Wireless Play becomes LAN Play (see [FAQ](FAQ#can-i-play-with-other-pcs)) |
 | `LAN_IP` | | IPv4 | Which local address LAN Play uses, if it picks the wrong one |
+| `LAN_PEERS` | | addresses or names | *restart*. The other PCs, for a network with no broadcast such as Tailscale ([LAN play](LAN-play)) |
 | `QUALITY` | console | low, medium, console, high, ultra, custom | Preset for the rows below |
 | `ANISO` | game | game, 2, 4, 8, 16 | *restart* |
 | `TEX_QUALITY` | full | full, half, quarter | *restart*. Half or quarter for GPUs with 4 GB or less |
@@ -56,10 +58,13 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `PAD_LAYOUT` | auto | auto, nintendo, xbox | Which face button is A |
 | `BUTTON_ICONS` | auto | auto, nintendo, xbox, playstation, keyboard | Auto follows the last device used |
 | `MOUSE_SENS` | 1 | 0–10 | Mouse camera |
-| `STICK_DEADZONE` | 8 | 0–40 | Percent, circular. Raise it for a worn stick |
+| `STICK_DEADZONE` | 8 | 0–40 | Percent, circular. Raise it for a worn stick. While unset, Xbox 360 pads get 24 and Xbox One/Series 26.5 |
+| `MENU_SHORTCUT` | minus_plus | minus_plus, guide | The buttons that open this menu |
+| `DSU` / `DSU_SERVER` / `DSU_SLOT` | 0 / 127.0.0.1:26760 / 0 | 0, 1 / host:port / 0–3 | Motion from a Cemuhook (DSU) server such as DS4Windows or BetterJoy, for pads without a gyro |
 | `SWITCH2` | 0 | 0, 1, 2 | *restart*. Switch 2 controllers over Bluetooth; 2 also logs every device seen |
 | `MENU_LANG` | system | 21 languages | This menu and the start screen |
 | `UPDATE_CHECK` | 1 | 0, 1 | |
+| `START_SCREEN` | auto | auto, always, skip | Auto skips the start screen when Steam starts the game, unless it has something to say |
 | `GAME_DIR` | | path | Set by **Choose game folder** |
 
 ## Hacks
