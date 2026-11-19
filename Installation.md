@@ -67,7 +67,7 @@ The **game folder** holds everything: the compiled game, settings, saves, caches
 |---|---|---|
 | Default game folder | beside `mkw.exe` | `~/.local/share/mkw-recomp` (or `$XDG_DATA_HOME/mkw-recomp`) |
 | Settings | `mkw.ini` | `mkw.ini` |
-| Logs | `logs\mkw.log` (game and start screen), `logs\setup.log` (setup); earlier runs in `mkw.1.log` … `mkw.4.log` | same, under `logs/` |
+| Logs | `logs\mkw.log` (game), `logs\launcher.log` (start screen, from 0.1.16), `logs\setup.log` (setup); earlier runs in `mkw.1.log` … `mkw.4.log` | same, under `logs/` |
 | Saves | `profile\` (other players in `profile\players\<n>\`) | `profile/` |
 | Mods | `mods\` | `mods/` |
 | Pipeline cache | `pipeline-keys.bin` | `pipeline-keys.bin` |
