@@ -131,6 +131,14 @@ by hand. [#67](https://github.com/adriadam10/mkw-recomp/issues/67)
 colours) left part of the game's GPU memory empty; from 0.1.13 those blocks go to system memory instead, slower but
 drawn right. [#443](https://github.com/adriadam10/mkw-recomp/issues/443)
 
+### "memory: commit … failed" (Windows): the game closes at the intro or in the menus
+
+Windows refused the game more memory. The game commits about 9 GB, which is normal for it, and Windows' limit is your
+RAM plus the page file; with the page file off or small, other programs plus the game reach it even on 16–32 GB PCs.
+Turn the page file on: Settings → System → About → Advanced system settings → Performance → Advanced → Virtual memory →
+tick "Automatically manage paging file size for all drives" (or give one drive at least 16 GB), restart, and close
+browsers and launchers before playing. [#467](https://github.com/adriadam10/mkw-recomp/issues/467)
+
 ### "vkCreateInstance failed (-9)": no Vulkan driver
 
 The start screen or `logs/mkw.log` shows `gfx: SDL cannot load Vulkan (Installed Vulkan doesn't implement the
