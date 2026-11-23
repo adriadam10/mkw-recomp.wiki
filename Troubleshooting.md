@@ -161,6 +161,18 @@ Fixed in v0.1.9. [#123](https://github.com/adriadam10/mkw-recomp/issues/123)
 
 Fixed in v0.1.11 (photo mode at 1440 lines in v0.1.12). [#255](https://github.com/adriadam10/mkw-recomp/issues/255)
 
+### 1.8.0: crash right after pressing Play ("reading address 0x150", main+0xb879f0)
+
+Not fixed yet. The game's own code reads a setting of a system that has not been set up yet. It happens on every
+start on the PCs that have it, whatever the GPU, window mode or controller, so changing settings does not help. If
+you have it, attach your `logs/mkw.log` to [#404](https://github.com/adriadam10/mkw-recomp/issues/404).
+
+### 1.8.0 with mods: crash while an area loads ("reading address 0x198", main+0x5cf6e0)
+
+So far seen only with mods that replace character or vehicle models (for example a Minecraft boat): the game reads a
+model part the mod's file does not have. Turn that mod off in the Mods tab. If it happens with every mod off, attach
+your `logs/mkw.log` to [#502](https://github.com/adriadam10/mkw-recomp/issues/502).
+
 ### 1.8.0 in Thai closes after the loading screen
 
 `no function at guest pc main+0x1bb0b34`. Fixed for v0.1.12.
