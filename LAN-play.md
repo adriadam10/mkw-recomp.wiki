@@ -73,6 +73,14 @@ Tailscale gives /32 addresses and carries no broadcast, so up to v0.1.13 the gam
 v0.1.14, `LAN_PEERS` in `mkw.ini` (the other PCs' addresses or names, #345 by @Gael50) makes it work over Tailscale:
 tested with 3 races over Tailscale on two PCs.
 
+## Hamachi and Radmin VPN
+
+Up to v0.1.17 the game refuses both: their addresses (25.x.x.x for Hamachi, 26.x.x.x for Radmin VPN) are outside the
+private ranges LAN play allowed. From the next release they count as local networks
+([#807](https://github.com/adriadam10/mkw-recomp/issues/807)). Not tested yet. Both carry the network's broadcast, so
+no `LAN_PEERS` is needed, but the home network is still preferred: pick the VPN adapter in **Settings → General → LAN
+network** (or `LAN_IP = <your 25.x or 26.x address>` in `mkw.ini`) on every PC.
+
 ## Not tested yet
 
 Sessions longer than a Grand Prix and PCs on different versions of mkw-recomp.
