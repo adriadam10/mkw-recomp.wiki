@@ -33,7 +33,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 
 | Key | Default | Values | Notes |
 |---|---|---|---|
-| `RESOLUTION` | original | original, 540, 720, 900, 1080, 1440, 2160 | *restart*. **Internal resolution**: lines the game renders at. Original is the console's (up to 1440). 720 suits integrated graphics |
+| `RESOLUTION` | original | original, 540, 720, 900, 1080, 1440, 2160 | *restart*. **Internal resolution**: lines the game renders at. Original is the console's (up to 1440). 720 suits integrated graphics. Above 1440 needs a 1.8.0 dump: 1.0.0 keeps its 3D at 1440 lines whatever is picked (the log says so) |
 | `ASPECT` | 16:9 | 16:9, window, 21:9, 32:9, 48:9 | *restart*. Wider shows more of the course at the sides; *window* takes the monitor's shape. Menus and HUD keep 16:9 |
 | `LANG` | auto | `en-US`, `en-GB`, `ja`, `fr`, `fr-CA`, `de`, `it`, `es`, `es-419`, `nl`, `pt`, `pt-BR`, `ru`, `ko`, `zh-CN`, `zh-TW`, `pl`, `th`, `ca`, `gl`, `eu`, `tr` | *restart*. Game texts and voices. `pl` and `th` need a 1.8.0 dump; `ca`, `gl`, `eu` and `tr` are the project's translations. On auto it follows the menu language when the game has it |
 | `OPERATION_MODE` | docked | docked, handheld | *restart* |
