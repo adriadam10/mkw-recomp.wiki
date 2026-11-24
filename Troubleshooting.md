@@ -178,6 +178,11 @@ your `logs/mkw.log` to [#502](https://github.com/adriadam10/mkw-recomp/issues/50
 `no function at guest pc main+0x1bb0b34`. Fixed for v0.1.12.
 [Discussion #193](https://github.com/adriadam10/mkw-recomp/discussions/193)
 
+### Linux: error while loading shared libraries: libvpx.so.6
+
+The game closes at once (RecompLauncher says "closed with code 127 after 0 s") and the output has `libvpx.so.6: cannot open shared object file`. Your distro has no libvpx 6; the package carries its own in `lib/`, and the AppImage's start script points the game at it. Releases from 0.1.19 find `lib/` beside `mkw` on their own. Before that: start the game from its folder with `LD_LIBRARY_PATH="$PWD/lib" ./mkw`, or run the AppImage.
+Tracked in [#825](https://github.com/adriadam10/mkw-recomp/issues/825) (also #839, #840).
+
 ## Picture and performance
 
 ### Stretched or exploding geometry after the first race
