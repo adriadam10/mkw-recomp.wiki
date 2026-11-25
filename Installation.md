@@ -2,7 +2,7 @@
 
 | | Minimum |
 |---|---|
-| CPU | x86-64 with AVX2, FMA and BMI2; or, on Linux, AArch64 ARMv8.2 (LSE, FP16, RCpc, DotProd, CRC32). A build without AVX2 is planned, with no date. |
+| CPU | x86-64 with AVX2, FMA and BMI2; or, on Linux, AArch64 ARMv8.2 (LSE, FP16, RCpc, DotProd, CRC32). Without AVX2, on Windows: the `-windows-x64-noavx2.zip` package of each release (from v0.1.16; SSE4.2). |
 | GPU | Vulkan 1.3. `VK_EXT_mesh_shader` is recommended; without it the game's mesh shaders run as compute passes. |
 | RAM | 16 GB recommended |
 | Disk | About 30 GB free (the RomFS copy alone is about 23 GB; see *Use it where it is* below to skip it) |

@@ -3,7 +3,8 @@
 ### Which game versions work?
 
 **1.0.0** and **1.8.0** (1.8.0 from v0.1.9), dumped from your own Switch 2. Each version is a different program
-that has to be recompiled and patched on its own, so the versions in between are not planned. On 1.8.0, Polish and
+that has to be recompiled and patched on its own, so other versions (those in between, or newer ones such as 1.9.0)
+are not supported and have no date. On 1.8.0, Polish and
 Thai are also available as game languages. See [Installation](Installation#what-you-need-from-your-console).
 
 ### Can you send me the game, its files or keys?
@@ -80,7 +81,8 @@ No build. Linux on ARM (AArch64) has an AppImage.
 
 ### Does my CPU need AVX2?
 
-Yes, today. A build without AVX2 is planned, with no date.
+On Windows, no: each release has a `-windows-x64-noavx2.zip` package for CPUs without AVX2 (from v0.1.16; it needs
+SSE4.2). Linux has no package without AVX2 yet.
 
 ### What performance can I expect?
 
@@ -91,8 +93,9 @@ are best at 720 lines (**Internal resolution**). See also
 
 ### DLSS, FSR 3/4, XeSS?
 
-They need motion vectors the game does not produce. FSR 1 scaling and frame generation are built in; rebuilding
-motion vectors is planned for later.
+DLSS and FSR 3.1 (upscaling and frame generation) and NVIDIA Reflex are in from v0.1.17, off by default: **Graphics >
+Resolution** in the F1 menu, or `[display]` in `mkw.ini`. On Windows their libraries download when you pick them; DLSS
+on Linux comes with the release after v0.1.18. FSR 4 and XeSS are not there.
 
 ### Ultrawide, 32:9, three screens?
 
