@@ -114,6 +114,12 @@ Log: `the GPU has not finished submission`, the breadcrumbs in a render pass wit
 at `amdgpu.lockup_timeout` (RX 6900 XT, RX 7900 GRE/XTX, Ryzen Z1 Extreme). Raising the timeout did not help on an RX 6900 XT. Not fixed
 yet: followed in [#860](https://github.com/adriadam10/mkw-recomp/issues/860).
 
+### AMD Polaris on Linux (RADV): stuck at the loading screen after "first write to level 10"
+
+Log: `sparse: first write to level 10 of 8192x8192 layers 68`, then nothing or a crash in `libvulkan_radeon` (RX 580;
+Mesa 26.2 to Mesa git). Add `MKW_SPARSE_IMAGES=0` to `mkw.ini` to get past it. Not fixed yet: followed in
+[#554](https://github.com/adriadam10/mkw-recomp/issues/554).
+
 ### AMD Vega 7 and older GFX9 on Linux (RADV): the game closes around frame 150
 
 The process dies inside `vkCreateImage` (an assert in Mesa's address library). Fixed in v0.1.14.
@@ -210,6 +216,13 @@ missing in every race, with "Vulkan block 64x64" and "tile slots over MKW_SPARSE
 
 Intel Iris Xe on Windows with 0.1.13: black textures (the ASTC ones). Fixed in v0.1.14.
 [#540](https://github.com/adriadam10/mkw-recomp/issues/540)
+
+### AMD on Linux: everything dark except what the kart's lights reach
+
+Log: `3D 64x64x64 levels 7 made without block-view COLOR_ATTACHMENT` (v0.1.14 to v0.1.18 with Mesa's RADV on a Steam
+Deck, Radeon 600M/700M, RX 6000/7000 with Mesa before 26, or Polaris). Fixed in `main` for v0.1.19; until then,
+updating Mesa to 26 fixes it on RDNA GPUs (not on Polaris).
+[#708](https://github.com/adriadam10/mkw-recomp/issues/708), [#815](https://github.com/adriadam10/mkw-recomp/issues/815)
 
 ### Trees and bushes popping in and out
 
