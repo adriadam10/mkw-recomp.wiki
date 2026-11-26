@@ -107,6 +107,13 @@ Log: `driver radv`, `task/mesh draws as mesh shaders`, `upload submit failed (-4
 shaders as compute passes by default; on older releases set `MESH_COMPUTE = 1`. Later hangs (ROG Ally X) are still
 followed in [#50](https://github.com/adriadam10/mkw-recomp/issues/50).
 
+### AMD on Linux (RADV): GPU hang in the intro or a race, then "upload submit failed (-4)"
+
+Log: `the GPU has not finished submission`, the breadcrumbs in a render pass with `colour formats 122, depth format
+130`, then `upload submit failed (-4)`. One submission of the main scene never finishes and the kernel resets the GPU
+at `amdgpu.lockup_timeout` (RX 6900 XT, RX 7900 GRE/XTX, Ryzen Z1 Extreme). Raising the timeout did not help on an RX 6900 XT. Not fixed
+yet: followed in [#860](https://github.com/adriadam10/mkw-recomp/issues/860).
+
 ### AMD Vega 7 and older GFX9 on Linux (RADV): the game closes around frame 150
 
 The process dies inside `vkCreateImage` (an assert in Mesa's address library). Fixed in v0.1.14.
