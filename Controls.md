@@ -54,6 +54,12 @@ labels. Gyro steering, rumble strength and curve, trigger rumble and the stick d
 If an Xbox Elite controller sends every stick move twice, turn Steam Input off for it, or set
 `SDL_JOYSTICK_HIDAPI_XBOX_ONE=0`.
 
+**Gyro when Steam starts the game.** With Steam Input on (always for the Steam Deck's controls and the Steam
+Controller), the game sees Steam's virtual controller, which has no gyro. From v0.1.19 player 1's gyro is read from the
+controller behind it; the log says `player 1 motion from "…", the controller behind Steam Input's gamepad`. A Steam
+Controller's gyro is switched off by Steam while the controller layout binds nothing to it: set Gyro Behavior to
+"As Mouse" with an activation the game does not use (a back button).
+
 ### Switch 2 controllers (Pro Controller 2, Joy-Con 2, GameCube)
 
 - **Bluetooth**: turn on **F1 → Controls → Switch 2 controllers (Bluetooth)** (`SWITCH2 = 1`), restart, then hold
