@@ -240,6 +240,13 @@ draws or stutter the first time. A pipeline still compiled in play is saved in `
 background at the next start, so a hitch should happen once. If it repeats after a restart, report it with that
 second run's log.
 
+### The game runs too fast or freezes with Logic rate above 60 Hz
+
+Log: `game: logic at 120 Hz` (or 144, 240) `(MKW_LOGIC_HZ, set logichz on)`. v0.1.16 to v0.1.18 had a Logic rate
+setting above 60 Hz that was not finished: menus and races run too fast, and the game can stop at a loading screen or
+freeze in a race. Set Settings > Performance > Logic rate back to 60 Hz; v0.1.19 takes the setting out.
+[#817](https://github.com/adriadam10/mkw-recomp/issues/817)
+
 ### The game runs slow, not just at a low frame rate
 
 The game's logic is tied to its frames, as on the console: if your GPU cannot hold 60 fps the race slows down.
