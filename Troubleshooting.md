@@ -60,6 +60,7 @@ If you see one of these, you are on an old release: update.
 | re-setup after an update stops with `moved` (a `copy`-mode source deleted) | v0.1.14 | [#501](https://github.com/adriadam10/mkw-recomp/issues/501) |
 | *compile* fails on Windows when the folder's path has accents ("Área de Trabalho") | v0.1.14 | [#527](https://github.com/adriadam10/mkw-recomp/issues/527) |
 | bar frozen in *Generate*, `setup.log` with only stack dumps | v0.1.14 | [#506](https://github.com/adriadam10/mkw-recomp/issues/506) |
+| Linux, *shaders* fails with `from LD_PRELOAD cannot be preloaded` (a space in the folder's path); until v0.1.19 is out, move the folder to a path without spaces and press **Set up** | v0.1.19 | [#904](https://github.com/adriadam10/mkw-recomp/issues/904) |
 
 ### "I updated and nothing changed" / black game / very slow after updating
 
