@@ -175,11 +175,23 @@ Fixed in v0.1.9. [#123](https://github.com/adriadam10/mkw-recomp/issues/123)
 
 Fixed in v0.1.11 (photo mode at 1440 lines in v0.1.12). [#255](https://github.com/adriadam10/mkw-recomp/issues/255)
 
+### "does not decompress": the game copy is damaged
+
+A line like `RomFS: … in … does not decompress` or `resolution: … does not decompress` in `logs/mkw.log` means a
+file of your copy of the game is damaged or cut short (a copy interrupted midway, a full or failing drive), so the
+game stops when it needs that file: always at the same course or screen. Copy the dump again from where you keep it,
+or dump it again, and run the setup with the new copy. From the release after v0.1.20 the setup reads a `.nup` or
+`.nx` dump back whole before using it and names the first damaged file.
+[#684](https://github.com/adriadam10/mkw-recomp/issues/684)
+
 ### 1.8.0: crash right after pressing Play ("reading address 0x150", main+0xb879f0)
 
-Not fixed yet. The game's own code reads a setting of a system that has not been set up yet. It happens on every
-start on the PCs that have it, whatever the GPU, window mode or controller, so changing settings does not help. If
-you have it, attach your `logs/mkw.log` to [#404](https://github.com/adriadam10/mkw-recomp/issues/404).
+The game's own code reads a setting it loads from `romfs/System/GymlArchive/general_format.Product_180.sarc.zs`. On
+one PC that had it, that file was a damaged copy. Check its SHA-256 (on Windows, in the game folder: `certutil
+-hashfile romfs\System\GymlArchive\general_format.Product_180.sarc.zs SHA256`): the 1.8.0 one is
+`71b176b9523d3b117823a28b25f917fc64ee0123927921f897bdbbc9cf71aa9a` (1,351,830 bytes). If yours differs, delete the
+game folder's `romfs` and run the setup again, or copy the dump again (see the section above); if it matches, attach
+your `logs/mkw.log` to [#404](https://github.com/adriadam10/mkw-recomp/issues/404).
 
 ### 1.8.0 with mods: crash while an area loads ("reading address 0x198", main+0x5cf6e0)
 
