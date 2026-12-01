@@ -209,6 +209,11 @@ your `logs/mkw.log` to [#502](https://github.com/adriadam10/mkw-recomp/issues/50
 The game closes at once (RecompLauncher says "closed with code 127 after 0 s") and the output has `libvpx.so.6: cannot open shared object file`. Your distro has no libvpx 6; the package carries its own in `lib/`, and the AppImage's start script points the game at it. Releases from 0.1.19 find `lib/` beside `mkw` on their own. Before that: start the game from its folder with `LD_LIBRARY_PATH="$PWD/lib" ./mkw`, or run the AppImage.
 Tracked in [#825](https://github.com/adriadam10/mkw-recomp/issues/825) (also #839, #840).
 
+### Racing wheel: crash in SDL3.dll right after pressing Play ("reading address 0x30")
+
+With a force feedback wheel (a Moza R5), pressing Play on the start screen closes the game with `access violation … (SDL3.dll+0x1d9de5), reading address 0x30` and `input: wheel force feedback closed` beside it. The start screen and its wheel thread both closed the wheel's force feedback at the same moment. Fixed in `main` for the release after 0.1.20; until then, do not open the Controls tab on the start screen before Play.
+Tracked in [#1004](https://github.com/adriadam10/mkw-recomp/issues/1004).
+
 ## Picture and performance
 
 ### Stretched or exploding geometry after the first race
@@ -295,4 +300,5 @@ opening an issue.
 ## Reports from RecompLauncher
 
 RecompLauncher (a third-party launcher) posts only the end of the log. Attach the whole file, which it keeps in
-`%APPDATA%\com.recomplauncher.app\game-output\mkw-recomp.log`.
+`%APPDATA%\com.recomplauncher.app\game-output\mkw-recomp.log`. From the release after 0.1.20 the game also writes
+`logs/mkw.log` in its data folder under RecompLauncher, as it does on its own.
