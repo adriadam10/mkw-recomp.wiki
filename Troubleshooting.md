@@ -264,6 +264,14 @@ setting above 60 Hz that was not finished: menus and races run too fast, and the
 freeze in a race. Set Settings > Performance > Logic rate back to 60 Hz; v0.1.19 takes the setting out.
 [#817](https://github.com/adriadam10/mkw-recomp/issues/817)
 
+### AMD on Windows: stuck at the warm-up, or the game crawls after "no library finished in 20000 ms"
+
+AMD's Windows driver never finishes some of the shader libraries the setup and the start build ahead: `warm.log`
+stays at the same `pairs prewarm: N of M shader libraries` for minutes, or `mkw.log` says `pairs prewarm: no library
+finished in 20000 ms` and the game then runs at `speed 0.02x`. The threads stuck in the driver kept the CPU from the
+game. Fixed in `main` for the release after 0.1.21: the setup gives up on them after 5 minutes and the game leaves
+them to its draws at the lowest priority. Tracked in [#1031](https://github.com/adriadam10/mkw-recomp/issues/1031).
+
 ### The game runs slow, not just at a low frame rate
 
 The game's logic is tied to its frames, as on the console: if your GPU cannot hold 60 fps the race slows down.
