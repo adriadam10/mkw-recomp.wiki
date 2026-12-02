@@ -79,7 +79,8 @@ counts for player 1, so one controller plus the keyboard is one player: the game
 back to the title (the log says `hid: controller applet asks for 2-2 players, 1 with a controller`). From v0.1.9 the
 screen says how many controllers are missing.
 
-**Keyboard + one controller** (from v0.1.17): add `pad_p2 = 1` to `mkw.ini` and restart. The keyboard stays player 1
-and the first controller becomes player 2, so two players need only that controller.
+**Keyboard + one controller** (from v0.1.17): turn it on in the F1 menu's Controls tab (from the release after v0.1.21;
+before, `pad_p2 = 1` in `mkw.ini` and a restart). The keyboard stays player 1 and the first controller becomes player
+2, so two players need only that controller.
 
 Two players run at 60 fps; three and four players run at 30, like the console.

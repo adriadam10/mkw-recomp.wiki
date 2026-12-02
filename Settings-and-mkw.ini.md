@@ -56,6 +56,8 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `MOTION` | 1 | 0, 1 | Tilt steering with a controller's gyro |
 | `RUMBLE_STRENGTH` / `RUMBLE_CURVE` / `RUMBLE_TRIGGERS` | 130 / 0.6 / 0 | 0–300 / 0.2–1.5 / 0, 1 | Trigger rumble is for Xbox controllers |
 | `PAD_LAYOUT` | auto | auto, nintendo, xbox | Which face button is A |
+| `PAD_P2` | 0 | 0, 1 | **Keyboard + one controller**: the keyboard is player 1 and the first controller player 2 |
+| `JOYCON_COMBINE` | 1 | 0, 1 | 0 keeps a left and a right Joy-Con as two controllers, one per player |
 | `BUTTON_ICONS` | auto | auto, nintendo, xbox, playstation, keyboard | Auto follows the last device used |
 | `MOUSE_SENS` | 1 | 0–10 | Mouse camera |
 | `STICK_DEADZONE` | 8 | 0–40 | Percent, circular. Raise it for a worn stick. While unset, Xbox 360 pads get 24 and Xbox One/Series 26.5 |
