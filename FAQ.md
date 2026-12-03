@@ -2,9 +2,9 @@
 
 ### Which game versions work?
 
-**1.0.0** and **1.8.0** (1.8.0 from v0.1.9), dumped from your own Switch 2. Each version is a different program
-that has to be recompiled and patched on its own, so other versions (those in between, or newer ones such as 1.9.0)
-are not supported and have no date. On 1.8.0, Polish and
+**1.0.0**, **1.8.0** and **1.9.0** (1.8.0 from v0.1.9, 1.9.0 from v0.1.22), dumped from your own Switch 2. Each
+version is a different program that has to be recompiled and patched on its own, so other versions (those in between,
+or newer ones) are not supported and have no date. On 1.8.0, Polish and
 Thai are also available as game languages. See [Installation](Installation#what-you-need-from-your-console).
 
 ### Can you send me the game, its files or keys?

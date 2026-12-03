@@ -13,12 +13,12 @@ In a Docker or Podman container, allow `userfaultfd` in the seccomp profile, or 
 
 ## What you need from your console
 
-A dump of **your own** Mario Kart World, version **1.0.0** or **1.8.0**, in one of these forms:
+A dump of **your own** Mario Kart World, version **1.0.0**, **1.8.0** or **1.9.0** (from v0.1.22), in one of these forms:
 
 - two folders, `exefs/` (decrypted) and `romfs/`. The setup also finds them up to two folders below the one you pick;
 - one `.nup` or `.nx` package of the same dump (from v0.1.9).
 
-For 1.8.0, the update must be merged into the RomFS. `exefs` and `romfs` must come from the **same** version: a
+For 1.8.0 and 1.9.0, the update must be merged into the RomFS. `exefs` and `romfs` must come from the **same** version: a
 1.0.0 `exefs/main` with a 1.8.0 `romfs` crashes while warming up, and from v0.1.12 the setup refuses it.
 Other versions (1.1.0 … 1.7.0) are not supported: each version is a different program that has to be recompiled
 and patched on its own.
