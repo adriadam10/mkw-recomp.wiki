@@ -22,6 +22,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `GPU_INDEX` | auto | number | *restart*. Which Vulkan GPU, in the order the log lists them |
 | `PERF_OVERLAY` | off | off, fps, full | **F10** cycles it |
 | `FPS` | auto | auto, 30, 60 | Auto is the console's 60, dropping to 30 when a frame is too slow |
+| `POWER_PROFILE` | 1 | 0, 1 | Linux: the system's Performance power profile while the game runs (power-profiles-daemon), back to yours when it closes. More battery use on a laptop |
 | `FRAMEGEN` | off | off, auto, 2, 3, 4 | Frame generation: smoother, not faster; up to one frame of extra delay |
 | `UPSCALER` | fsr | fsr, bilinear | How the picture is scaled to the window |
 | `SHARPNESS` | 80 | 0–100 | FSR sharpening; 0 is off |
