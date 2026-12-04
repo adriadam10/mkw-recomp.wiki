@@ -135,6 +135,15 @@ add your log to [#152](https://github.com/adriadam10/mkw-recomp/issues/152).
 Log: `vendor 0x8086` and program `ccfd8df6…`. Fixed in v0.1.10.
 [#174](https://github.com/adriadam10/mkw-recomp/issues/174)
 
+### AMD on Windows: crash in amdvlk64.dll when the menu opens ("reading address 0xffffffffffffffff")
+
+The game closes when the in-game menu opens (Esc), with `access violation … (amdvlk64.dll+0x245360), reading address
+0xffffffffffffffff` on the `vk present` thread in the log (RX 6600 / 6600M / 6600 XT, AMD driver 26.11.2). Opening the
+menu grows the overlay's vertex buffer; if the driver refused the bigger one, the old, already freed memory was used.
+In `main` for the next release: those buffers start large enough for the menu, a refused one only skips a frame, and
+the log says `menu: Vulkan call of the overlay failed`. If it still closes with that release, add the log to
+[#950](https://github.com/adriadam10/mkw-recomp/issues/950).
+
 ### "upload submit failed (-2)" / "device-local allocation failed": out of GPU memory
 
 The GPU ran out of memory (integrated GPUs, cards with 2–4 GB). Set **Texture quality** to Half or Quarter
