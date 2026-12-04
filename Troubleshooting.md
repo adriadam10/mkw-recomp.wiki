@@ -277,6 +277,15 @@ them to its draws at the lowest priority. Tracked in [#1031](https://github.com/
 The game's logic is tied to its frames, as on the console: if your GPU cannot hold 60 fps the race slows down.
 Lower **Internal resolution**, or set **FPS** to 30 (with **Frame generation** 2 for smoothness).
 
+### Split screen (2-4 players) below 60 fps
+
+In split screen the game draws the whole course once per player. Each view's draws are replayed on the CPU and then
+drawn by the GPU, one after the other, so a frame costs about the sum of both; with 3 or 4 players most machines
+fall below 60 fps. Work on it is tracked in [#600](https://github.com/adriadam10/mkw-recomp/issues/600): please
+post your `logs/mkw.log` of a split-screen race there, with your CPU and GPU. Meanwhile, set **FPS** to 30 (with
+**Frame generation** 2 for smoothness) so the race keeps its full speed; a lower **Internal resolution** helps only
+when the GPU is the slower half.
+
 ### Slow on GPUs with 4 GB or less
 
 **Texture quality: Half** (`TEX_QUALITY = half`) and 720 lines. Part of the game's memory is read over PCIe on these
