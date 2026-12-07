@@ -144,6 +144,15 @@ In `main` for the next release: those buffers start large enough for the menu, a
 the log says `menu: Vulkan call of the overlay failed`. If it still closes with that release, add the log to
 [#950](https://github.com/adriadam10/mkw-recomp/issues/950).
 
+### AMD on Windows: crash in amdvlk64.dll at the title with a 2025 driver (RX 7000 / RX 9000)
+
+The game closes a second or two after the title appears, with `access violation … (amdvlk64.dll+…)` (or an unhandled
+exception whose stack is all `amdvlk64.dll`) and `not on a guest thread`, while the driver builds a pipeline. The log's
+`vk caps:` line shows an AMD driver from 2025 with the LLPC compiler (`25.12.1 (LLPC)`, `25.20.42.14 (LLPC)`, internal
+version 2.0.373). Every report on a 26.x driver starts fine. Update the AMD Adrenalin driver to the current release
+and start the game again; if it still closes on 26.x, add the new log to
+[#1157](https://github.com/adriadam10/mkw-recomp/issues/1157).
+
 ### "upload submit failed (-2)" / "device-local allocation failed": out of GPU memory
 
 The GPU ran out of memory (integrated GPUs, cards with 2–4 GB). Set **Texture quality** to Half or Quarter
