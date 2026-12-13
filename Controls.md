@@ -27,6 +27,12 @@ The keyboard is always player 1.
 | **F11** | fullscreen on or off |
 | **F2** | turbo, if `TURBO` is on |
 | **F3 / F4** | freeze / one frame, if `FREEZE_KEYS = 1` |
+| **F5** | pause and resume at any moment, as the console's HOME button (from v0.1.19) |
+| **P** | first-person camera on or off in a race (from v0.1.24; also a controller or wheel button, set in Controls) |
+| `\` | mute on or off (from v0.1.19) |
+| *(none by default)* | **Shake Controller** (from v0.1.25): bind a key or button in Controls; it shakes the controller for the game, also one without a motion sensor |
+
+The in-game menu also has **Restart game** (from v0.1.22), for the settings that apply at the next start.
 
 ## Remapping
 
@@ -79,7 +85,7 @@ counts for player 1, so one controller plus the keyboard is one player: the game
 back to the title (the log says `hid: controller applet asks for 2-2 players, 1 with a controller`). From v0.1.9 the
 screen says how many controllers are missing.
 
-**Keyboard + one controller** (from v0.1.17): turn it on in the F1 menu's Controls tab (from the release after v0.1.21;
+**Keyboard + one controller** (from v0.1.17): turn it on in the F1 menu's Controls tab (from v0.1.22;
 before, `pad_p2 = 1` in `mkw.ini` and a restart). The keyboard stays player 1 and the first controller becomes player
 2, so two players need only that controller.
 

@@ -12,8 +12,8 @@ The line that names the cause is usually **further up** than the `FATAL` line, s
 
 ### "is not Mario Kart World 1.0.0" / "is not a known version of Mario Kart World"
 
-The setup reads the version from `exefs/main`. Only 1.0.0 and 1.8.0 are supported (1.8.0 from v0.1.9). The usual
-cause is a dump with another update merged in. Dump 1.0.0 alone, or 1.0.0 with the 1.8.0 update. Tracked in
+The setup reads the version from `exefs/main`. 1.0.0, 1.8.0 (from v0.1.9) and 1.9.0 (from v0.1.22) are supported. The
+usual cause is a dump with another update merged in. Dump 1.0.0 alone, or 1.0.0 with the 1.8.0 or 1.9.0 update. Tracked in
 [#18](https://github.com/adriadam10/mkw-recomp/issues/18).
 
 ### "are from different versions (RomFS" / crash "in lifted function f_700078ab50"
@@ -60,7 +60,7 @@ If you see one of these, you are on an old release: update.
 | re-setup after an update stops with `moved` (a `copy`-mode source deleted) | v0.1.14 | [#501](https://github.com/adriadam10/mkw-recomp/issues/501) |
 | *compile* fails on Windows when the folder's path has accents ("Área de Trabalho") | v0.1.14 | [#527](https://github.com/adriadam10/mkw-recomp/issues/527) |
 | bar frozen in *Generate*, `setup.log` with only stack dumps | v0.1.14 | [#506](https://github.com/adriadam10/mkw-recomp/issues/506) |
-| Linux, *shaders* fails with `from LD_PRELOAD cannot be preloaded` (a space in the folder's path); until v0.1.19 is out, move the folder to a path without spaces and press **Set up** | v0.1.19 | [#904](https://github.com/adriadam10/mkw-recomp/issues/904) |
+| Linux, *shaders* fails with `from LD_PRELOAD cannot be preloaded` (a space in the folder's path) | v0.1.19 | [#904](https://github.com/adriadam10/mkw-recomp/issues/904) |
 
 ### "I updated and nothing changed" / black game / very slow after updating
 
@@ -117,8 +117,8 @@ yet: followed in [#860](https://github.com/adriadam10/mkw-recomp/issues/860).
 ### AMD Polaris on Linux (RADV): stuck at the loading screen after "first write to level 10"
 
 Log: `sparse: first write to level 10 of 8192x8192 layers 68`, then nothing or a crash in `libvulkan_radeon` (RX 580;
-Mesa 26.2 to Mesa git). Add `MKW_SPARSE_IMAGES=0` to `mkw.ini` to get past it. Not fixed yet: followed in
-[#554](https://github.com/adriadam10/mkw-recomp/issues/554).
+Mesa 26.2 to Mesa git). Fixed in v0.1.21 ([#554](https://github.com/adriadam10/mkw-recomp/issues/554)); on an older
+version, `MKW_SPARSE_IMAGES=0` in `mkw.ini` gets past it.
 
 ### AMD Vega 7 and older GFX9 on Linux (RADV): the game closes around frame 150
 
@@ -140,9 +140,9 @@ Log: `vendor 0x8086` and program `ccfd8df6…`. Fixed in v0.1.10.
 The game closes when the in-game menu opens (Esc), with `access violation … (amdvlk64.dll+0x245360), reading address
 0xffffffffffffffff` on the `vk present` thread in the log (RX 6600 / 6600M / 6600 XT, AMD driver 26.11.2). Opening the
 menu grows the overlay's vertex buffer; if the driver refused the bigger one, the old, already freed memory was used.
-In `main` for the next release: those buffers start large enough for the menu, a refused one only skips a frame, and
-the log says `menu: Vulkan call of the overlay failed`. If it still closes with that release, add the log to
-[#950](https://github.com/adriadam10/mkw-recomp/issues/950).
+Fixed in v0.1.23: those buffers start large enough for the menu, a refused one only skips a frame, and the log says
+`menu: Vulkan call of the overlay failed`. If it still closes on v0.1.23 or later, open an issue with the log
+([#950](https://github.com/adriadam10/mkw-recomp/issues/950)).
 
 ### AMD on Windows: crash in amdvlk64.dll at the title with a 2025 driver (RX 7000 / RX 9000)
 
@@ -198,7 +198,7 @@ Fixed in v0.1.11 (photo mode at 1440 lines in v0.1.12). [#255](https://github.co
 A line like `RomFS: … in … does not decompress` or `resolution: … does not decompress` in `logs/mkw.log` means a
 file of your copy of the game is damaged or cut short (a copy interrupted midway, a full or failing drive), so the
 game stops when it needs that file: always at the same course or screen. Copy the dump again from where you keep it,
-or dump it again, and run the setup with the new copy. From the release after v0.1.20 the setup reads a `.nup` or
+or dump it again, and run the setup with the new copy. From v0.1.21 the setup reads a `.nup` or
 `.nx` dump back whole before using it and names the first damaged file.
 [#684](https://github.com/adriadam10/mkw-recomp/issues/684)
 
@@ -229,7 +229,7 @@ Tracked in [#825](https://github.com/adriadam10/mkw-recomp/issues/825) (also #83
 
 ### Racing wheel: crash in SDL3.dll right after pressing Play ("reading address 0x30")
 
-With a force feedback wheel (a Moza R5), pressing Play on the start screen closes the game with `access violation … (SDL3.dll+0x1d9de5), reading address 0x30` and `input: wheel force feedback closed` beside it. The start screen and its wheel thread both closed the wheel's force feedback at the same moment. Fixed in `main` for the release after 0.1.20; until then, do not open the Controls tab on the start screen before Play.
+With a force feedback wheel (a Moza R5), pressing Play on the start screen closes the game with `access violation … (SDL3.dll+0x1d9de5), reading address 0x30` and `input: wheel force feedback closed` beside it. The start screen and its wheel thread both closed the wheel's force feedback at the same moment. Fixed in v0.1.21; on v0.1.20, do not open the Controls tab on the start screen before Play.
 Tracked in [#1004](https://github.com/adriadam10/mkw-recomp/issues/1004).
 
 ## Picture and performance
@@ -255,7 +255,7 @@ Intel Iris Xe on Windows with 0.1.13: black textures (the ASTC ones). Fixed in v
 ### AMD on Linux: everything dark except what the kart's lights reach
 
 Log: `3D 64x64x64 levels 7 made without block-view COLOR_ATTACHMENT` (v0.1.14 to v0.1.18 with Mesa's RADV on a Steam
-Deck, Radeon 600M/700M, RX 6000/7000 with Mesa before 26, or Polaris). Fixed in `main` for v0.1.19; until then,
+Deck, Radeon 600M/700M, RX 6000/7000 with Mesa before 26, or Polaris). Fixed in v0.1.19; on an older version,
 updating Mesa to 26 fixes it on RDNA GPUs (not on Polaris).
 [#708](https://github.com/adriadam10/mkw-recomp/issues/708), [#815](https://github.com/adriadam10/mkw-recomp/issues/815)
 
@@ -287,7 +287,7 @@ freeze in a race. Set Settings > Performance > Logic rate back to 60 Hz; v0.1.19
 AMD's Windows driver never finishes some of the shader libraries the setup and the start build ahead: `warm.log`
 stays at the same `pairs prewarm: N of M shader libraries` for minutes, or `mkw.log` says `pairs prewarm: no library
 finished in 20000 ms` and the game then runs at `speed 0.02x`. The threads stuck in the driver kept the CPU from the
-game. Fixed in `main` for the release after 0.1.21: the setup gives up on them after 5 minutes and the game leaves
+game. Fixed in v0.1.22: the setup gives up on them after 5 minutes and the game leaves
 them to its draws at the lowest priority. Tracked in [#1031](https://github.com/adriadam10/mkw-recomp/issues/1031).
 
 ### The game runs slow, not just at a low frame rate
@@ -306,14 +306,14 @@ when the GPU is the slower half.
 
 ### Slow on GPUs with 4 GB or less
 
-**Texture quality: Half** (`TEX_QUALITY = half`) and 720 lines. Part of the game's memory is read over PCIe on these
-cards; a real fix is planned. **Frame generation** costs GPU time too: on an RTX 3050 Ti Laptop (4 GB, 1080p) the
+**Texture quality: Half** (`TEX_QUALITY = half`) and 720 lines. From v0.1.23 the render targets and buffers stay in
+video memory on these cards (on a 3.5 GB card, 50 → 33 ms a frame; #1091, #1092). **Frame generation** costs GPU time too: on an RTX 3050 Ti Laptop (4 GB, 1080p) the
 race went from ~33 fps in slow motion to ~58 fps at full speed with it off
 ([#398](https://github.com/adriadam10/mkw-recomp/pull/398)).
 
 ### The 4K picture looks soft or oversharpened
 
-That is FSR's sharpening: set **Sharpness** to 0 or the upscaler to bilinear. The internal resolution applies after a
+With the upscaler set to FSR (the default is bilinear), that is FSR's sharpening: set **Sharpness** to 0 or the upscaler back to bilinear. The internal resolution applies after a
 restart.
 
 ### Washed-out colours
@@ -329,11 +329,11 @@ Allow `userfaultfd` in the container's seccomp profile.
 
 A crash or glitch with mods on is reported to the mod's author first. Check that each mod is enabled once, that it
 was added with **Import** on the Mods page (folders copied by hand into `mods/` are not loaded: the log says
-`RomFS overlay: none`), and that it is made for your game version (1.0.0 or 1.8.0). Try with mods off before
+`RomFS overlay: none`), and that it is made for your game version (1.0.0, 1.8.0 or 1.9.0). Try with mods off before
 opening an issue.
 
 ## Reports from RecompLauncher
 
 RecompLauncher (a third-party launcher) posts only the end of the log. Attach the whole file, which it keeps in
-`%APPDATA%\com.recomplauncher.app\game-output\mkw-recomp.log`. From the release after 0.1.20 the game also writes
+`%APPDATA%\com.recomplauncher.app\game-output\mkw-recomp.log`. From v0.1.21 the game also writes
 `logs/mkw.log` in its data folder under RecompLauncher, as it does on its own.

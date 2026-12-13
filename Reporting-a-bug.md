@@ -5,7 +5,7 @@
    log to that issue.
 3. **Open a [bug report](https://github.com/adriadam10/mkw-recomp/issues/new?template=bug_report.yml)** with:
    - what happens, with the exact error text;
-   - the release (or commit) and your game version (1.0.0 or 1.8.0);
+   - the release (or commit) and your game version (1.0.0, 1.8.0 or 1.9.0);
    - OS, CPU, GPU and driver version: **F1 → Advanced → Copy system info** copies them;
    - the steps, and the settings you changed;
    - **the log file attached** (drag it into the comment): `logs/mkw.log`, or `logs/setup.log` if the setup failed.

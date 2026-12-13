@@ -3,6 +3,7 @@
 - [Installation](Installation)
 - [Settings and mkw.ini](Settings-and-mkw.ini)
 - [Controls](Controls)
+- [Racing wheels](Racing-wheels)
 - [LAN play](LAN-play)
 - [Steam Deck](Steam-Deck)
 - [Mods](Mods)

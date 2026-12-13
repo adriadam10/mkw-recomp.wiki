@@ -56,8 +56,10 @@ Yes, split screen for 2–4 players, with **one controller per player** (the key
 On the same local network, yes: turn on **Settings → General → LAN play** (`LAN = 1`) and restart. *Wireless Play* then
 becomes LAN Play. Open UDP ports **49152** and **35000** in the firewall; the host starts the race with **+** (Tab).
 It only reaches local addresses, never the internet. If it picks the wrong network card, set `LAN_IP = <your IPv4>`.
-A VPN such as Tailscale does not work: LAN Play needs a network with a broadcast address. The whole recipe, and the
-error both PCs show when a PC with an integrated GPU runs out of memory: [LAN play](LAN-play).
+Between two places too: ZeroTier as is, Tailscale from v0.1.14 with the other PCs' addresses in `LAN_PEERS`, Hamachi
+and Radmin VPN from v0.1.18.
+The whole recipe, and the error both PCs show when a PC with an integrated GPU runs out of memory:
+[LAN play](LAN-play).
 
 ### Online play?
 
@@ -81,8 +83,8 @@ No build. Linux on ARM (AArch64) has an AppImage.
 
 ### Does my CPU need AVX2?
 
-On Windows, no: each release has a `-windows-x64-noavx2.zip` package for CPUs without AVX2 (from v0.1.16; it needs
-SSE4.2). Linux has no package without AVX2 yet.
+No: each release has a package for CPUs without AVX2, `-windows-x64-noavx2.zip` on Windows (from v0.1.16) and
+`-x86_64-noavx2.AppImage` on Linux (from v0.1.22). Both need SSE4.2.
 
 ### What performance can I expect?
 
@@ -93,9 +95,12 @@ are best at 720 lines (**Internal resolution**). See also
 
 ### DLSS, FSR 3/4, XeSS?
 
-DLSS and FSR 3.1 (upscaling and frame generation) and NVIDIA Reflex are in from v0.1.17, off by default: **Graphics >
-Resolution** in the F1 menu, or `[display]` in `mkw.ini`. On Windows their libraries download when you pick them; DLSS
-on Linux comes with the release after v0.1.18. FSR 4 and XeSS are not there.
+DLSS and FSR 3.1 (upscaling and frame generation) and NVIDIA Reflex are in from v0.1.17, AMD FSR 4 from v0.1.25, all
+off by default: **Graphics > Resolution** in the F1 menu, or `temporal` in `[display]` of `mkw.ini` (see
+[Settings](Settings-and-mkw.ini#graphics-and-game)). On Windows their libraries download when you pick them. On Linux,
+DLSS from v0.1.19 (downloaded from v0.1.22) and FSR 3.1 built in from v0.1.22; FSR 4 on Linux needs a Vulkan build of AMD's library that
+you provide ([upscaling.md](https://github.com/adriadam10/mkw-recomp/blob/main/docs/project/upscaling.md#fsr-4)).
+XeSS is not there.
 
 ### Ultrawide, 32:9, three screens?
 

@@ -7,7 +7,8 @@ changing mkw-recomp itself.
 The whole API is one header, [`runtime/plugin/mkw_plugin.h`](https://github.com/adriadam10/mkw-recomp/blob/main/runtime/plugin/mkw_plugin.h):
 include it, and link against nothing of mkw-recomp. Its comments are the reference; this page is the overview.
 
-> Plugins come with the release after v0.1.13. On `main` today; Linux tested, Windows `.dll` not tested yet.
+> Plugins are in from v0.1.14; API versions 2 to 7 came in v0.1.16 to v0.1.22. Tested by us on Linux; a Windows `.dll`
+> loads the same way but was not tested here.
 
 ## The smallest plugin
 
@@ -61,7 +62,7 @@ as a Mario Kart World mod. To try it yourself without the page: put the folder i
 
 | When | Functions |
 |---|---|
-| Any time | `log`, `cfg_get` (an `MKW_*` setting), `guest_symbol`, `module_base`, `guest_modules`; `port_version`, `game_version` (`1.0.0`, `1.8.0`), `game_id` (the game code's build: pick your addresses by it), `mod_dir`, `mod_name` |
+| Any time | `log`, `cfg_get` (an `MKW_*` setting), `guest_symbol`, `module_base`, `guest_modules`; `port_version`, `game_version` (`1.0.0`, `1.8.0`, `1.9.0`), `game_id` (the game code's build: pick your addresses by it), `mod_dir`, `mod_name` |
 | Only in `mkw_plugin_init` | `override_symbol(name, fn)`: every call of the game to that function (an `nn::` SDK function or any other import or export) runs yours, no limit on how many; `stock(name)`: mkw-recomp's own replacement, to chain to it; `on_game_loaded(cb)`; `overlay_set(draw)` |
 | In `mkw_plugin_init` or `on_game_loaded` | `override_address(addr, fn)`: indirect calls to a game function (virtual functions, function pointers) run yours |
 | Inside an override (on a game thread) | `call(cpu, fn, n, ...)` a game function, `call_original(cpu)` the function you replaced, `current_cpu()`, `core_away()` / `core_back()` around a wait |

@@ -14,9 +14,10 @@ network", and nothing outside your network is contacted.
 - **One local network that both see.** The game finds rooms by broadcast, so both PCs must be on the same subnet
   (two PCs on one router or access point is what was tested). A router between them, or *client isolation* on the
   access point, was not tested and would block the broadcast.
-- **A network with a broadcast address.** A VPN adapter such as Tailscale's has a `/32` mask and no broadcast: the
-  game refuses it with error **2318-0007**. When a real network is there too, it is preferred; the log says so with
-  `nifm: … has a /32 mask and no other interface has a local network address` when it is not.
+- **A network with a broadcast address.** A VPN adapter such as Tailscale's has a `/32` mask and no broadcast: without
+  `LAN_PEERS` (below, from v0.1.14) the game refuses it with error **2318-0007**. When a real network is there too, it
+  is preferred; the log says so with `nifm: … has a /32 mask and no other interface has a local network address` when
+  it is not.
 - **UDP ports 49152 and 35000** open, in and out, in both PCs' firewalls.
 - **A different address on each PC.** With more than one network adapter, `LAN_IP = <your IPv4>` in `mkw.ini` says
   which one to use. The log shows what was picked: `nifm: LAN mode, address … mask …`.
@@ -76,8 +77,9 @@ tested with 3 races over Tailscale on two PCs.
 ## Hamachi and Radmin VPN
 
 Up to v0.1.17 the game refuses both: their addresses (25.x.x.x for Hamachi, 26.x.x.x for Radmin VPN) are outside the
-private ranges LAN play allowed. From the next release they count as local networks
-([#807](https://github.com/adriadam10/mkw-recomp/issues/807)). Not tested yet. Both carry the network's broadcast, so
+private ranges LAN play allowed. From v0.1.18 they count as local networks
+([#807](https://github.com/adriadam10/mkw-recomp/issues/807)): a player raced over Radmin VPN, and another reported
+trouble over Hamachi in the same issue. Both carry the network's broadcast, so
 no `LAN_PEERS` is needed, but the home network is still preferred: pick the VPN adapter in **Settings → General → LAN
 network** (or `LAN_IP = <your 25.x or 26.x address>` in `mkw.ini`) on every PC.
 

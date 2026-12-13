@@ -9,6 +9,7 @@ Linux. Nothing of the game ships with it: the setup builds the game on your PC f
 | [Settings and mkw.ini](Settings-and-mkw.ini) | Every option of the menu and of `mkw.ini`, resolution, ultrawide, HDR, frame rate |
 | [Controls](Controls) | Keyboard, controllers, Switch 2 controllers, hotkeys, remapping, local multiplayer |
 | [Steam Deck](Steam-Deck) | BIOS video memory, game folder on the card, the settings that help, what to expect |
+| [Racing wheels](Racing-wheels) | Calibrating a wheel's pedals and paddles, steering lock, force feedback |
 | [LAN play](LAN-play) | Racing between two PCs on one network: what they need, and the memory cap an integrated GPU wants |
 | [Mods](Mods) | Installing mods from GameBanana or an archive, what a mod can change, order, plugins |
 | [Writing a plugin](Writing-a-plugin) | For modders: a native library a mod carries, its API, building and packaging |

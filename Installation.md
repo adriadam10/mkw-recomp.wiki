@@ -2,7 +2,7 @@
 
 | | Minimum |
 |---|---|
-| CPU | x86-64 with AVX2, FMA and BMI2; or, on Linux, AArch64 ARMv8.2 (LSE, FP16, RCpc, DotProd, CRC32). Without AVX2, on Windows: the `-windows-x64-noavx2.zip` package of each release (from v0.1.16; SSE4.2). |
+| CPU | x86-64 with AVX2, FMA and BMI2; or, on Linux, AArch64 ARMv8.2 (LSE, FP16, RCpc, DotProd, CRC32). Without AVX2: the `-windows-x64-noavx2.zip` (from v0.1.16) or `-x86_64-noavx2.AppImage` (from v0.1.22) package of each release; both need SSE4.2. |
 | GPU | Vulkan 1.3. `VK_EXT_mesh_shader` is recommended; without it the game's mesh shaders run as compute passes. |
 | RAM | 16 GB recommended |
 | Disk | About 30 GB free (the RomFS copy alone is about 23 GB; see *Use it where it is* below to skip it) |
@@ -30,7 +30,7 @@ game files.
 
 1. Download the [latest release](https://github.com/adriadam10/mkw-recomp/releases/latest).
    - **Windows**: unpack the `.zip` into a folder of its own and run `mkw.exe`.
-   - **Linux**: `chmod +x mkw-recomp-*-x86_64.AppImage` (or `-aarch64`) and run it.
+   - **Linux**: `chmod +x mkw-recomp-*-x86_64.AppImage` (or `-x86_64-noavx2`, `-aarch64`) and run it.
 2. On the start screen open **Game files**.
    - *Game folder* is where the game is built and where its settings, saves and logs go. **Choose game folder**
      (v0.1.11) moves it, or picks an existing installation.
@@ -76,3 +76,17 @@ The **game folder** holds everything: the compiled game, settings, saves, caches
 
 Each profile (start screen → *Profile*) has its own name (shown in game instead of "Local",
 up to 10 characters) and its own save. Saves of 1.0.0 and 1.8.0 are not the same format.
+
+## Saves and backups
+
+Each player's save is in its profile folder, under `save/`. Three kinds of copies keep it safe:
+
+- **Automatic**: each time the game saves, the save it replaces goes to `save-backup/` beside it; the newest three are
+  kept. A crash while saving leaves the previous save.
+- **Back up saves** on the start screen's **Tools** page (from v0.1.12): a zip of the player's profile folder in the
+  game folder's `backups\`, named after the player and the time. **Open backups** shows them.
+- **Before an update** (from v0.1.23): **Update to vX** zips every player's saves into `backups\` before it replaces
+  the program.
+
+To go back to a backup: close the game, then unpack the zip over the player's profile folder (**Open saves** on the
+Tools page shows it).
