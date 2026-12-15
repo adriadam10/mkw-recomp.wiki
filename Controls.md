@@ -57,6 +57,11 @@ Any controller SDL 3 knows works (Xbox, PlayStation, Switch Pro, 8BitDo, Steam D
 `PAD_LAYOUT = nintendo` puts A on the right face button, `xbox` on the bottom one; *auto* picks by the controller's
 labels. Gyro steering, rumble strength and curve, trigger rumble and the stick dead zone are in **F1 → Controls**.
 
+A controller SDL only knows as a plain joystick (some 8BitDo, GameSir in Switch mode): from v0.1.26 the setup downloads
+the community's [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) into the game folder and the
+game uses it when you have no `gamecontrollerdb.txt` of your own. The log names a joystick SDL has no mapping for
+(`is not a gamepad`, with its USB id).
+
 If an Xbox Elite controller sends every stick move twice, turn Steam Input off for it, or set
 `SDL_JOYSTICK_HIDAPI_XBOX_ONE=0`.
 
@@ -77,6 +82,12 @@ Controller's gyro is switched off by Steam while the controller layout binds not
   "Switch 2 controllers over USB on Windows".
 
 Rumble is two standard motors, not HD Rumble 2's waveforms.
+
+## Touch screen
+
+From v0.1.26 a PC's touch screen (Steam Deck, laptops) works as the console's: tap the game's menus and drag the photo
+mode stickers (`TOUCH`, on). **Settings → Controls → Mouse as touch screen** (`MOUSE_TOUCH`) makes the left mouse
+button a finger instead; the mouse no longer moves the camera then. Touches on the black bars count for nothing.
 
 ## Local multiplayer (split screen)
 

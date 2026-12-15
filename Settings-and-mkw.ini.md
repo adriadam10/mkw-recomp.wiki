@@ -23,6 +23,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `PERF_OVERLAY` | off | off, fps, full | **F10** cycles it |
 | `FPS` | auto | auto, 60, 30, 20, 15 | Auto aims for the console's 60 and lowers it to 30, 20 or 15 when frames take too long, so the race keeps its real speed. 20 and 15 apply only in races |
 | `LOW_LATENCY` | 1 | 0, 1 | **Low latency**: starts each frame as late as the computer allows, so what you press reaches the screen sooner. Turn it off if the picture stutters |
+| `ANTILAG` | off | off, on | **AMD Anti-Lag 2** (from v0.1.26): Radeon's counterpart of NVIDIA Reflex; the driver holds each frame's start back to cut input delay. Turned on in the menu it applies after a restart. No gain measured on Linux (RADV); reports from AMD's Windows driver are welcome |
 | `POWER_PROFILE` | 1 | 0, 1 | Linux: the system's Performance power profile while the game runs (power-profiles-daemon), back to yours when it closes. More battery use on a laptop |
 | `FRAMEGEN` | off | off, auto, 2, 3, 4, 120 | Frame generation: smoother, not faster; up to one frame of extra delay |
 | `FG_ENGINE` | flow | flow, dlss, fsr3 | **Frame generation by**: the port's own (any GPU), NVIDIA DLSS Frame Generation (RTX 40 and 50) or AMD FSR 3.1; the last two need DLSS or FSR 3.1 upscaling on |
@@ -74,6 +75,8 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `PAD_P2` | 0 | 0, 1 | **Keyboard + one controller**: the keyboard is player 1 and the first controller player 2 |
 | `KEYBOARD_MOUSE` | 1 | 0, 1 | 0: the game ignores the keyboard and mouse (controllers only) and the cursor stays free; Esc still opens the menu |
 | `MENU_TOUCHPAD` | 1 | 0, 1 | The touchpad of a DualShock 4 or DualSense opens and closes this menu; 0 leaves it alone |
+| `TOUCH` | 1 | 0, 1 | **Touch screen** (from v0.1.26): a PC's or Steam Deck's touch screen works as the console's |
+| `MOUSE_TOUCH` | 0 | 0, 1 | **Mouse as touch screen** (from v0.1.26): the left mouse button touches the screen; the mouse no longer moves the camera |
 | `JOYCON_COMBINE` | 1 | 0, 1 | 0 keeps a left and a right Joy-Con as two controllers, one per player |
 | `BUTTON_ICONS` | auto | auto, nintendo, xbox, playstation, keyboard | Auto follows the last device used |
 | `MOUSE_SENS` | 1 | 0–10 | Mouse camera |
@@ -110,7 +113,7 @@ asks for a change. Keys that replies often ask for:
 
 | Key | What it does |
 |---|---|
-| `MESH_COMPUTE = 1` | Runs the game's task/mesh shaders as compute passes (default on AMD's drivers) |
+| `MESH_COMPUTE = 1` | Runs the game's task/mesh shaders as compute passes (default on AMD's drivers, and on Intel's from v0.1.26) |
 | `MEMORY = import` | Another way to share the game's memory with the GPU |
 | `GPU_CRUMBS_DRAW = 1` | After a GPU crash the log names the exact draw |
 | `PIPE_TRACE = 1` | The log names each pipeline being compiled |

@@ -252,6 +252,10 @@ missing in every race, with "Vulkan block 64x64" and "tile slots over MKW_SPARSE
 Intel Iris Xe on Windows with 0.1.13: black textures (the ASTC ones). Fixed in v0.1.14.
 [#540](https://github.com/adriadam10/mkw-recomp/issues/540)
 
+Intel Arc (A770, B580, Windows and Linux) up to 0.1.25: black "explosions" and stripes in the 3D. Fixed in v0.1.26 (the
+mesh shaders run as compute passes on Intel too); on older releases set `MESH_COMPUTE = 1`.
+[#640](https://github.com/adriadam10/mkw-recomp/issues/640)
+
 ### AMD on Linux: everything dark except what the kart's lights reach
 
 Log: `3D 64x64x64 levels 7 made without block-view COLOR_ATTACHMENT` (v0.1.14 to v0.1.18 with Mesa's RADV on a Steam
@@ -331,6 +335,10 @@ A crash or glitch with mods on is reported to the mod's author first. Check that
 was added with **Import** on the Mods page (folders copied by hand into `mods/` are not loaded: the log says
 `RomFS overlay: none`), and that it is made for your game version (1.0.0, 1.8.0 or 1.9.0). Try with mods off before
 opening an issue.
+
+A mod made for another game version (its file list names a file your copy lacks, `which the RomFS lacks`) closed the
+game at start up to 0.1.25. From v0.1.26 it is left out with a line in the log and the game starts without it.
+[#1221](https://github.com/adriadam10/mkw-recomp/issues/1221)
 
 ## Reports from RecompLauncher
 

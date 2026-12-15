@@ -79,12 +79,15 @@ up to 10 characters) and its own save. Saves of 1.0.0 and 1.8.0 are not the same
 
 ## Saves and backups
 
-Each player's save is in its profile folder, under `save/`. Three kinds of copies keep it safe:
+Each player's save is in its profile folder, under `save/`. These keep it safe, or bring one in:
 
 - **Automatic**: each time the game saves, the save it replaces goes to `save-backup/` beside it; the newest three are
   kept. A crash while saving leaves the previous save.
 - **Back up saves** on the start screen's **Tools** page (from v0.1.12): a zip of the player's profile folder in the
   game folder's `backups\`, named after the player and the time. **Open backups** shows them.
+- **Import a save** on the **Tools** page (from v0.1.26): choose the folder of a save from an emulator or a console
+  backup tool (Ryujinx, Eden, JKSV; the folder with `Play` inside, or one above it) and it becomes the selected
+  player's save. The current save is zipped into `backups\` first.
 - **Before an update** (from v0.1.23): **Update to vX** zips every player's saves into `backups\` before it replaces
   the program.
 

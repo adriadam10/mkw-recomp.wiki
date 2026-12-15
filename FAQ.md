@@ -18,8 +18,9 @@ In `profile/` in the game folder (other players' in `profile/players/<n>/`); see
 
 ### Can I use my save from an emulator?
 
-Copy it into `profile/` in the game folder (back up what is there first), with the same game version that made it:
-1.0.0 and 1.8.0 saves have different layouts. Not something we test.
+Yes: **Import a save** on the start screen's **Tools** page (from v0.1.26) takes the save's folder (Ryujinx, Eden,
+JKSV) and zips your current save first; see [Saves and backups](Installation#saves-and-backups). Use a save of the same
+game version you play: 1.0.0 and 1.8.0 saves have different layouts.
 
 ### Can I skip the start screen?
 
