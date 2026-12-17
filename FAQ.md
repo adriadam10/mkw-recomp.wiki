@@ -103,6 +103,14 @@ DLSS from v0.1.19 (downloaded from v0.1.22) and FSR 3.1 built in from v0.1.22; F
 you provide ([upscaling.md](https://github.com/adriadam10/mkw-recomp/blob/main/docs/project/upscaling.md#fsr-4)).
 XeSS is not there.
 
+### NVIDIA Reflex 2 (Frame Warp)?
+
+Not yet: NVIDIA has not published the Reflex 2 SDK (checked on 17/12/2026; it only ships inside THE FINALS, and
+NVIDIA's [Reflex page](https://developer.nvidia.com/reflex) still has a «Notify Me» for Frame Warp). Once it is public
+we will check whether it supports Vulkan, which the game uses. Reflex low-latency mode (Reflex 1) is already in, see
+above. Frame Warp shifts the finished frame to the latest mouse camera position; in Mario Kart the camera follows the
+kart, so the gain would be smaller than in a shooter.
+
 ### Ultrawide, 32:9, three screens?
 
 **Aspect ratio**: 21:9, 32:9, 48:9 or *Window* (any shape wider than 16:9), then restart. Races show more at the
