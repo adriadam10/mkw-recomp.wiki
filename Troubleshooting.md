@@ -86,6 +86,14 @@ The log stops with no error while a race builds its pipelines, and Windows' Even
 `nvgpucomp64.dll`: NVIDIA's own shader compiler crashed. No fix yet. Set `PIPE_TRACE = 1` and add the log to
 [#99](https://github.com/adriadam10/mkw-recomp/issues/99).
 
+### NVIDIA on Windows: crash in nvoglv64.dll with a 2022 driver
+
+The game closes a few seconds after it starts, as it builds its first pipelines, with `FATAL: access violation …
+(nvoglv64.dll+…)` on the `pipe worker` thread. The log's `vk caps:` line shows an NVIDIA driver from 2022 (`511.65`,
+`512.78`). Install the current driver for your card from NVIDIA's site and start the game again; that fixed every
+report so far. If it still closes on a current driver, add the new log to
+[#1281](https://github.com/adriadam10/mkw-recomp/issues/1281).
+
 ### AMD on Windows: device lost at the title or in the warm-up (RX 9070, RX 5500M, 890M)
 
 The device is lost right after the same pair of programs (`61fb5ce3…` / `d50d2bc0…` in the log). Under
