@@ -14,7 +14,8 @@ PXN...); force feedback needs a wheel whose driver offers it.
 4. Race. **Steering lock** is how far you turn for the game's full steering; lower is quicker.
 
 A `gamecontrollerdb.txt` in the game folder is only needed for a custom SDL mapping of the wheel's buttons. **Steer
-with the wheel** off makes the wheel a plain controller (a stick and buttons), as its mapping says.
+with the wheel** off makes the wheel a plain controller (a stick and buttons), as its mapping says; from v0.1.27 this
+page stays there with it off, so it can be turned back on.
 
 The first-person camera (**P**, or a wheel button set in Controls) suits a wheel: see
 [Settings](Settings-and-mkw.ini#screen).

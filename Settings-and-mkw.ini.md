@@ -17,6 +17,8 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | Key | Default | Values | Notes |
 |---|---|---|---|
 | `FULLSCREEN` | 0 | 0, 1 | **F11** toggles and saves it |
+| `FULLSCREEN_MODE` | desktop | desktop, WxH or WxH@Hz | **Fullscreen mode** (from v0.1.27): borderless, or exclusive fullscreen in one of the display's 16:9 modes |
+| `DISPLAY` | auto | auto, a number or part of a name | *restart*, only here. Which display the game opens on (from v0.1.27); the log lists them with their numbers |
 | `WINDOW_SIZE` | 1920x1080 | WxH | |
 | `VK_PRESENT` | mailbox | mailbox, fifo (VSync), immediate | |
 | `GPU_INDEX` | auto | number | *restart*. Which Vulkan GPU, in the order the log lists them |
@@ -25,7 +27,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `LOW_LATENCY` | 1 | 0, 1 | **Low latency**: starts each frame as late as the computer allows, so what you press reaches the screen sooner. Turn it off if the picture stutters |
 | `ANTILAG` | off | off, on | **AMD Anti-Lag 2** (from v0.1.26): Radeon's counterpart of NVIDIA Reflex; the driver holds each frame's start back to cut input delay. Turned on in the menu it applies after a restart. No gain measured on Linux (RADV); reports from AMD's Windows driver are welcome |
 | `POWER_PROFILE` | 1 | 0, 1 | Linux: the system's Performance power profile while the game runs (power-profiles-daemon), back to yours when it closes. More battery use on a laptop |
-| `FRAMEGEN` | off | off, auto, 2, 3, 4, 120 | Frame generation: smoother, not faster; up to one frame of extra delay |
+| `FRAMEGEN` | off | off, auto, 2, 3, 4, 120 | Frame generation: smoother, not faster; up to one frame of extra delay. From v0.1.27 auto stops making frames while the GPU has no time for them |
 | `FG_ENGINE` | flow | flow, dlss, fsr3 | **Frame generation by**: the port's own (any GPU), NVIDIA DLSS Frame Generation (RTX 40 and 50) or AMD FSR 3.1; the last two need DLSS or FSR 3.1 upscaling on |
 | `VRR` | 0 | 0, 1 | **Variable refresh screen**: turn on when FreeSync or G-Sync is on. Off, automatic frame generation only makes the frames that divide the refresh rate evenly |
 | `UPSCALER` | bilinear | fsr, bilinear | How the picture is scaled to the window (FSR 1) |
@@ -46,7 +48,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `RESOLUTION` | original | original, 540, 720, 900, 1080, 1440, 2160, 2880 | *restart*. **Internal resolution**: lines the game renders at. Original is the console's (up to 1440). 720 suits integrated graphics. Above 1440 needs a 1.8.0 dump: 1.0.0 keeps its 3D at 1440 lines whatever is picked (the log says so) |
 | `ASPECT` | 16:9 | 16:9, window, 21:9, 32:9, 48:9 | *restart*. Wider shows more of the course at the sides; *window* takes the monitor's shape. Menus and HUD keep 16:9 |
 | `LANG` | auto | `en-US`, `en-GB`, `ja`, `fr`, `fr-CA`, `de`, `it`, `es`, `es-419`, `nl`, `pt`, `pt-BR`, `ru`, `ko`, `zh-CN`, `zh-TW`, `pl`, `th`, `ca`, `gl`, `eu`, `tr` | *restart*. Game texts and voices. `pl` and `th` need a 1.8.0 dump; `ca`, `gl`, `eu` and `tr` are the project's translations. On auto it follows the menu language when the game has it |
-| `OPERATION_MODE` | docked | docked, handheld | *restart* |
+| `OPERATION_MODE` | docked | docked, handheld | *restart*. DLSS, FSR 3.1 and FSR 4 only work in docked |
 | `LAN` | 0 | 0, 1 | *restart*. Wireless Play becomes LAN Play (see [FAQ](FAQ#can-i-play-with-other-pcs)) |
 | `LAN_IP` | | IPv4 | Which local address LAN Play uses, if it picks the wrong one |
 | `LAN_PEERS` | | addresses or names | *restart*. The other PCs, for a network with no broadcast such as Tailscale ([LAN play](LAN-play)) |
@@ -55,7 +57,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `DLSS_PRESET` | default | default, j, k, l, m | **DLSS model**: the DLSS version's default or one of NVIDIA's presets |
 | `CAS` / `CAS_SHARPNESS` | off / 50 | off, on / 0–100 | AMD's contrast adaptive sharpening after DLSS or FSR 3.1, before the HUD |
 | `QUALITY` | console | low, medium, console, high, ultra, custom | Preset for the rows below |
-| `ANISO` | game | game, 2, 4, 8, 16 | *restart* |
+| `ANISO` | game | game, 2, 4, 8, 16 | *restart*. **Texture filtering**; the water always keeps the game's own (from v0.1.27) |
 | `TEX_QUALITY` | full | full, half, quarter | *restart*. Half or quarter for GPUs with 4 GB or less |
 | `DETAIL_DISTANCE` | 2 | 1, 1.5, 2, 3, 4 | *restart*. 2 is the console's |
 | `SHADOW_SIZE` | console | console, 1024, 2048, 3072, 4096 | *restart*. Console is 3072 docked, 2048 handheld |
@@ -65,7 +67,7 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | Key | Default | Values | Notes |
 |---|---|---|---|
 | `VOLUME` | 100 | 0–100 | Everything |
-| `MUSIC_VOLUME` / `EFFECTS_VOLUME` / `VOICE_VOLUME` | 100 / 100 / 100 | 0–100 | Music, sound effects and the characters' voices apart (from v0.1.24), live in the Sound tab |
+| `MUSIC_VOLUME` / `EFFECTS_VOLUME` / `VOICE_VOLUME` | 100 / 100 / 100 | 0–100 | Music, sound effects and the characters' voices apart (from v0.1.24), live in the Sound tab. The music one includes the Jukebox and the movies from v0.1.27 |
 | `TITLE_MUSIC` | original | original, random | *restart*. Random picks one of the menu themes at each start (from v0.1.25) |
 | `AUDIO_CHANNELS` | auto | auto, 2, 6 | *restart*. Auto gives 5.1 when the output device has 6 or more channels |
 | `BACKGROUND_MUTE` | 0 | 0, 1 | Mute when the window is not focused |
@@ -84,6 +86,8 @@ folder (see [Installation](Installation#where-things-live)). Settings marked *re
 | `MENU_SHORTCUT` | minus_plus | minus_plus, guide | The buttons that open this menu |
 | `DSU` / `DSU_SERVER` / `DSU_SLOT` | 0 / 127.0.0.1:26760 / 0 | 0, 1 / host:port / 0–3 | Motion from a Cemuhook (DSU) server such as DS4Windows or BetterJoy, for pads without a gyro |
 | `SWITCH2` | 0 | 0, 1, 2 | *restart*. Switch 2 controllers over Bluetooth; 2 also logs every device seen |
+| `MENU_ESC` | 1 | 0, 1 | **Esc opens the menu** (from v0.1.27); 0 leaves it to F1 alone, for front ends such as LaunchBox that quit the game with Esc |
+| `MENU_FPS` | game | game, 30, 60 | **Menu frame rate** (from v0.1.27): the native in-game menu's own rate, whatever the game's; frame generation pauses meanwhile |
 | `MENU_LANG` | system | 25 languages | This menu and the start screen |
 | `SHELL` | classic | classic, native | **Interface**: the classic start screen and menu, or the new controller-first one (from v0.1.21, a preview) |
 | `UI_THEME` / `UI_CONTRAST` | light / normal | light, dark, a mod's theme / low, normal, high, higher | The new interface's look |
