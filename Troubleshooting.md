@@ -143,6 +143,13 @@ add your log to [#152](https://github.com/adriadam10/mkw-recomp/issues/152).
 Log: `vendor 0x8086` and program `ccfd8df6…`. Fixed in v0.1.10.
 [#174](https://github.com/adriadam10/mkw-recomp/issues/174)
 
+### Intel Iris Xe: GPU lost at the start with a 2023 driver
+
+The game closes before the title or shortly after it, with `upload submit failed (-4)`, and the log's `vk caps:` line
+shows an Iris Xe with `version 101.45…` (a driver from 2023). Both reports with those drivers end like this; the ones
+with `101.7088` or later play. Install the current Intel graphics driver from Intel's website and start the game again;
+if it still closes, add the new log to [#1254](https://github.com/adriadam10/mkw-recomp/issues/1254).
+
 ### AMD on Windows: crash in amdvlk64.dll when the menu opens ("reading address 0xffffffffffffffff")
 
 The game closes when the in-game menu opens (Esc), with `access violation … (amdvlk64.dll+0x245360), reading address
