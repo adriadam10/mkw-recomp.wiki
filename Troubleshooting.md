@@ -251,7 +251,7 @@ Tracked in [#1004](https://github.com/adriadam10/mkw-recomp/issues/1004).
 
 ### Stretched or exploding geometry after the first race
 
-Under investigation, no fix yet. It shows on dedicated GPUs that keep a copy of the game's memory in VRAM (the
+Not reported on AMD or NVIDIA since v0.1.17, so update first. It showed on dedicated GPUs that keep a copy of the game's memory in VRAM (the
 `mirror` memory mode). Try `MEMORY = import` in `mkw.ini` (**F1 → Advanced → GPU memory mode**; it made the
 artifacts go away in [#279](https://github.com/adriadam10/mkw-recomp/issues/279)) and say in
 [#124](https://github.com/adriadam10/mkw-recomp/issues/124) whether it changes anything, with that run's log.
