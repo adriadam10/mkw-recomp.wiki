@@ -260,6 +260,17 @@ artifacts go away in [#279](https://github.com/adriadam10/mkw-recomp/issues/279)
 
 Remove `SPARSE_MIB`, `GPU_MEM_LIMIT` or `VRAM_MARGIN` if you set them: too low leaves terrain without memory.
 
+AMD RX 400 and RX 500 series (Polaris) on Linux: the kernel gives the card a GPU address space sized from the PC's RAM
+(`sudo dmesg | grep "vm size"`, often 64 GB), too small for the terrain textures; the log may say `the GPU's address
+space is full`. Raise it:
+
+1. Create `/etc/modprobe.d/amdgpu.conf` with the line `options amdgpu vm_size=1024`.
+2. Rebuild the initramfs (`sudo mkinitcpio -P`, `sudo dracut -f` or `sudo update-initramfs -u`, depending on the
+   distribution) and reboot.
+3. `sudo dmesg | grep "vm size"` should then say 1024 GB. Remove `SPARSE_IMAGES = 0` from `mkw.ini` if you set it.
+
+[#314](https://github.com/adriadam10/mkw-recomp/issues/314), [#708](https://github.com/adriadam10/mkw-recomp/issues/708)
+
 Intel Arc on Windows (A770, B390, B570, B580, 140V, integrated Arc) up to 0.1.12: ground, roads and trees black or
 missing in every race, with "Vulkan block 64x64" and "tile slots over MKW_SPARSE_MIB" in the log. Fixed in 0.1.13.
 [#14](https://github.com/adriadam10/mkw-recomp/issues/14)
@@ -276,6 +287,11 @@ mesh shaders run as compute passes on Intel too); on older releases set `MESH_CO
 Log: `3D 64x64x64 levels 7 made without block-view COLOR_ATTACHMENT` (v0.1.14 to v0.1.18 with Mesa's RADV on a Steam
 Deck, Radeon 600M/700M, RX 6000/7000 with Mesa before 26, or Polaris). Fixed in v0.1.19; on an older version,
 updating Mesa to 26 fixes it on RDNA GPUs (not on Polaris).
+
+Still dark on a Steam Deck with v0.1.23 or later: SteamOS Stable's own Mesa 24.3 does it, and a newer RADV loaded for
+this game alone lights the courses right; a player's
+[build script and steps](https://github.com/adriadam10/mkw-recomp/issues/708) are in #708. On an RX 500 it is the
+address space: see "Black ground or terrain" above.
 [#708](https://github.com/adriadam10/mkw-recomp/issues/708), [#815](https://github.com/adriadam10/mkw-recomp/issues/815)
 
 ### Trees and bushes popping in and out
