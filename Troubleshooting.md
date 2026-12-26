@@ -260,6 +260,11 @@ artifacts go away in [#279](https://github.com/adriadam10/mkw-recomp/issues/279)
 
 Remove `SPARSE_MIB`, `GPU_MEM_LIMIT` or `VRAM_MARGIN` if you set them: too low leaves terrain without memory.
 
+Graphics cards with 4 or 6 GB, AMD integrated graphics and the Steam Deck, up to v0.1.27: stretches of road dark or
+black, with "tile slots over MKW_SPARSE_MIB" in the log, because the largest terrain textures do not fit the memory set
+aside for them. The version after v0.1.27 leaves out their largest size on these GPUs. Until then, set **Texture
+quality** to Quarter in the F1 menu (Graphics) and restart the game.
+
 AMD RX 400 and RX 500 series (Polaris) on Linux: the kernel gives the card a GPU address space sized from the PC's RAM
 (`sudo dmesg | grep "vm size"`, often 64 GB), too small for the terrain textures; the log may say `the GPU's address
 space is full`. Raise it:
